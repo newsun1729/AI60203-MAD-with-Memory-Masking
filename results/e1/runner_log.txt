@@ -1,0 +1,106 @@
+[   0.0m] code dir: /kaggle/input/datasets/sachetv/madmm-code | config: {"model": "Qwen/Qwen2.5-7B-Instruct-AWQ", "vllm_candidates": ["vllm", "vllm==0.10.1.1", "vllm==0.9.2"], "total_budget_h": 11.4}
+[   0.0m] $ nvidia-smi --query-gpu=index,name,memory.total,driver_version --format=csv
+[   0.0m] $ nvidia-smi -L | wc -l
+[   0.0m] $ pip install -q uv
+[   0.1m] $ uv venv -q --python-preference only-managed -p 3.12 /kaggle/tmp/venv
+[   0.1m] $ uv pip install -q --python /kaggle/tmp/venv/bin/python 'vllm' huggingface_hub numpy
+[   1.0m] $ /kaggle/tmp/venv/bin/python -c 'import vllm, huggingface_hub; print(vllm.__version__)'
+[   1.4m] $ /kaggle/tmp/venv/bin/python -c "from huggingface_hub import snapshot_download as s; s('Qwen/Qwen2.5-7B-Instruct-AWQ', local_dir='/kaggle/tmp/models/Qwen__Qwen2.5-7B-Instruct-AWQ')"
+[   1.8m] $ cd /kaggle/tmp/code && /kaggle/tmp/venv/bin/python -c "import vllm,torch;print('vllm',vllm.__version__,'torch',torch.__version__,torch.cuda.get_device_capability())"
+[   2.1m] vllm 0.33.0 torch 2.14.0+cu130 (7, 5)
+[   2.1m] $ cd /kaggle/tmp/code && CUDA_VISIBLE_DEVICES=0 /kaggle/tmp/venv/bin/python -m madmm.engine --jobs /kaggle/tmp/smoke.jsonl --out /kaggle/tmp/smoke_out.jsonl --model /kaggle/tmp/models/Qwen__Qwen2.5-7B-Instruct-AWQ --max_model_len 4096 --max_num_seqs 4
+[   3.9m] CUDA graphs (FULL):  67%|██████▋   | 2/3 [00:00<00:00, 14.54it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 3/3 [00:00<00:00, 14.53it/s]
+(EngineCore pid=223) INFO 11-16 06:23:51 [model_runner.py:1163] Graph capturing finished in 2 secs, took 0.01 GiB
+(EngineCore pid=223) INFO 11-16 06:23:51 [gpu_worker.py:1003] CUDA graph pool memory: 0.01 GiB (actual), 0.03 GiB (estimated), difference: 0.02 GiB (300.0%).
+(EngineCore pid=223) INFO 11-16 06:23:51 [gpu_worker.py:1066] Free memory on device (14.41/14.56 GiB) on startup. Desired GPU memory utilization is (0.9, 13.11 GiB). Actual usage is 5.39 GiB for consumed memory (weights + non-torch), 1.15 GiB for peak activation, and 0.01 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=6890116301` (6.42 GiB) to fit into requested memory, or `--kv-cache-memory=8293419008` (7.72 GiB) to fully utilize gpu memory. Current kv cache memory in use is 6.57 GiB.
+(EngineCore pid=223) INFO 11-16 06:23:53 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=223) INFO 11-16 06:23:54 [core.py:405] init engine (profile, create kv cache, warmup model) took 58.94 s (compilation: 24.32 s)
+(EngineCore pid=223) INFO 11-16 06:23:54 [kernel.py:480] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=173) INFO 11-16 06:23:55 [hf.py:736] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(EngineCore pid=223) WARNING 11-16 06:23:56 [jit_monitor.py:140] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.
+[shard 0] 1/1 req | out 4 tok | 2.8 out-tok/s | in 39 | 0.0 min
+(MainProcess pid=173) INFO 11-16 06:23:56 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=223) INFO 11-16 06:23:56 [core.py:1525] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=223) INFO 11-16 06:23:56 [core.py:1712] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=223) INFO 11-16 06:23:56 [core.py:1743] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=223) INFO 11-16 06:23:56 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+
+[   3.9m] smoke ok: ['5', '5']
+[   3.9m] $ uv pip freeze --python /kaggle/tmp/venv/bin/python | grep -iE '^(vllm|torch|transformers|xformers|triton)=='
+[   3.9m] using vllm 
+Using Python 3.12.16 environment at: /kaggle/tmp/venv
+torch==2.14.0
+transformers==5.20.2
+triton==3.8.0
+vllm==0.33.0
+
+[   3.9m] launch speedtest gpu 0 --max_model_len 8192 --chunk 24 --max_num_seqs 24
+[   4.3m] launch speedtest gpu 1 --max_model_len 8192 --chunk 24 --max_num_seqs 64
+[   7.4m] task speedtest worker 0 exit 0
+nel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=387) INFO 11-16 06:25:28 [core.py:405] init engine (profile, create kv cache, warmup model) took 62.26 s (compilation: 26.14 s)
+(EngineCore pid=387) INFO 11-16 06:25:28 [kernel.py:480] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=351) INFO 11-16 06:25:29 [hf.py:736] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(EngineCore pid=387) WARNING 11-16 06:25:30 [jit_monitor.py:140] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.
+[shard 0] 24/24 req | out 50169 tok | 443.9 out-tok/s | in 4023 | 1.9 min
+(MainProcess pid=351) INFO 11-16 06:27:22 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=387) INFO 11-16 06:27:22 [core.py:1525] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=387) INFO 11-16 06:27:22 [core.py:1712] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=387) INFO 11-16 06:27:22 [core.py:1743] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=387) INFO 11-16 06:27:22 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+
+[   7.4m] task speedtest worker 1 exit 0
+nel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=473) INFO 11-16 06:25:51 [core.py:405] init engine (profile, create kv cache, warmup model) took 63.35 s (compilation: 23.43 s)
+(EngineCore pid=473) INFO 11-16 06:25:51 [kernel.py:480] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=436) INFO 11-16 06:25:51 [hf.py:736] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(EngineCore pid=473) WARNING 11-16 06:25:53 [jit_monitor.py:140] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.
+[shard 0] 24/24 req | out 50039 tok | 530.3 out-tok/s | in 4023 | 1.6 min
+(MainProcess pid=436) INFO 11-16 06:27:26 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=473) INFO 11-16 06:27:26 [core.py:1525] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=473) INFO 11-16 06:27:26 [core.py:1712] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=473) INFO 11-16 06:27:26 [core.py:1743] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=473) INFO 11-16 06:27:26 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+
+[   7.4m] launch pool gpu 0 --max_num_seqs 48 --max_model_len 8192 --chunk 64
+[   7.8m] launch pool gpu 1 --max_num_seqs 48 --max_model_len 8192 --chunk 64
+[ 135.8m] task pool worker 0 exit 0
+3172 | 42.3 min
+[shard 0] 832/1434 req | out 1804914 tok | 580.6 out-tok/s | in 122943 | 51.8 min
+[shard 0] 896/1434 req | out 2056917 tok | 576.9 out-tok/s | in 134244 | 59.4 min
+[shard 0] 960/1434 req | out 2249616 tok | 571.7 out-tok/s | in 149885 | 65.6 min
+[shard 0] 1024/1434 req | out 2480836 tok | 564.4 out-tok/s | in 167390 | 73.3 min
+[shard 0] 1088/1434 req | out 2703772 tok | 560.0 out-tok/s | in 185053 | 80.5 min
+[shard 0] 1152/1434 req | out 2947872 tok | 550.0 out-tok/s | in 203140 | 89.3 min
+[shard 0] 1216/1434 req | out 3127179 tok | 548.8 out-tok/s | in 223677 | 95.0 min
+[shard 0] 1280/1434 req | out 3344849 tok | 547.5 out-tok/s | in 240649 | 101.8 min
+[shard 0] 1344/1434 req | out 3537131 tok | 548.7 out-tok/s | in 255020 | 107.4 min
+[shard 0] 1408/1434 req | out 3817698 tok | 543.3 out-tok/s | in 273208 | 117.1 min
+[shard 0] 1434/1434 req | out 3986686 tok | 539.1 out-tok/s | in 278843 | 123.3 min
+(MainProcess pid=665) INFO 11-16 08:32:16 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=700) INFO 11-16 08:32:16 [core.py:1525] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=700) INFO 11-16 08:32:16 [core.py:1712] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=700) INFO 11-16 08:32:16 [core.py:1743] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=700) INFO 11-16 08:32:16 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+
+[ 135.8m] task pool worker 1 exit 0
+5271 | 43.0 min
+[shard 1] 832/1433 req | out 1818842 tok | 581.9 out-tok/s | in 125882 | 52.1 min
+[shard 1] 896/1433 req | out 2082841 tok | 573.5 out-tok/s | in 135993 | 60.5 min
+[shard 1] 960/1433 req | out 2298164 tok | 567.5 out-tok/s | in 152087 | 67.5 min
+[shard 1] 1024/1433 req | out 2524692 tok | 560.2 out-tok/s | in 171236 | 75.1 min
+[shard 1] 1088/1433 req | out 2726893 tok | 557.6 out-tok/s | in 187991 | 81.5 min
+[shard 1] 1152/1433 req | out 2941371 tok | 550.8 out-tok/s | in 205138 | 89.0 min
+[shard 1] 1216/1433 req | out 3117762 tok | 550.2 out-tok/s | in 223830 | 94.4 min
+[shard 1] 1280/1433 req | out 3328975 tok | 541.8 out-tok/s | in 241147 | 102.4 min
+[shard 1] 1344/1433 req | out 3525628 tok | 542.0 out-tok/s | in 256206 | 108.4 min
+[shard 1] 1408/1433 req | out 3804896 tok | 534.2 out-tok/s | in 274003 | 118.7 min
+[shard 1] 1433/1433 req | out 3984306 tok | 524.4 out-tok/s | in 279951 | 126.6 min
+(MainProcess pid=749) INFO 11-16 08:35:50 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=786) INFO 11-16 08:35:50 [core.py:1525] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=786) INFO 11-16 08:35:50 [core.py:1712] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=786) INFO 11-16 08:35:50 [core.py:1743] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=786) INFO 11-16 08:35:50 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+
+[ 135.8m] ALL DONE

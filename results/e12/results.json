@@ -1,0 +1,76 @@
+{
+ "n": 800,
+ "missing": 0,
+ "acc": {
+  "MAD": 51.24999999999999,
+  "SC-8": 47.375,
+  "Agreement gate": 50.375,
+  "Version 3": 48.5,
+  "Retuned": 47.5
+ },
+ "tok": {
+  "MAD": 8519.16625,
+  "SC-8": 5731.7125,
+  "Agreement gate": 6065.0025,
+  "Version 3": 5975.175,
+  "Retuned": 5445.635
+ },
+ "tests": {
+  "H1: retuned \u2212 MAD": {
+   "diff": -3.75,
+   "ci": [
+    -5.75,
+    -1.7500000000000002
+   ],
+   "p": 0.00035795527161316536,
+   "noninferior_2pt": false,
+   "tok_saving_pct": 36.07784095069162
+  },
+  "H2: retuned \u2212 version 3": {
+   "diff": -1.0,
+   "ci": [
+    -2.125,
+    0.125
+   ],
+   "p": 0.13380050659179688,
+   "holm": 0.26760101318359375
+  },
+  "H3: retuned \u2212 SC-8": {
+   "diff": 0.125,
+   "ci": [
+    -2.0,
+    2.25
+   ],
+   "p": 1.0,
+   "holm": 1.0
+  },
+  "retuned \u2212 MAD, strict grading": {
+   "diff": -2.875,
+   "ci": [
+    -5.125,
+    -0.625
+   ],
+   "p": 0.013999473719986937
+  }
+ },
+ "exploratory": {
+  "always debate, weighted vote over both rounds": {
+   "acc": 49.0,
+   "diff": -2.25,
+   "ci": [
+    -3.875,
+    -0.75
+   ],
+   "p": 0.007915897334896727
+  },
+  "stop rule (t_stop 0.5), else debate's own vote": {
+   "acc": 50.375,
+   "diff": -0.8750000000000001,
+   "ci": [
+    -1.625,
+    -0.25
+   ],
+   "p": 0.015625
+  }
+ }
+}

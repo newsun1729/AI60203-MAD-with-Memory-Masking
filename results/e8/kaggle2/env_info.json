@@ -1,0 +1,1 @@
+{"vllm_spec": "vllm==0.33.0", "packages": "Using Python 3.12.16 environment at: /kaggle/tmp/venv\ntorch==2.14.0\ntransformers==5.20.2\ntriton==3.8.0\nvllm==0.33.0\n"}

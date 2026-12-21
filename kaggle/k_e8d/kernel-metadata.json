@@ -1,0 +1,14 @@
+{
+  "id": "sachetv/madmm-e8-heldout-b",
+  "title": "madmm-e8-heldout-b",
+  "code_file": "kernel_main.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": ["sachetv/madmm-code"],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

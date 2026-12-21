@@ -1,0 +1,69 @@
+[   0.0m] code dir: /kaggle/input/datasets/sachetv/madmm-code | config: {"model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4", "vllm_candidates": ["vllm==0.33.0", "vllm"], "total_budget_h": 5.0}
+[   0.1m] llama tail jobs (reversed, original index >= 1665): 666
+[   0.1m] $ nvidia-smi --query-gpu=index,name,memory.total,driver_version --format=csv
+[   0.1m] $ nvidia-smi -L | wc -l
+[   0.1m] $ pip install -q uv
+[   0.2m] $ uv venv -q --python-preference only-managed -p 3.12 /kaggle/tmp/venv
+[   0.2m] $ uv pip install -q --python /kaggle/tmp/venv/bin/python 'vllm==0.33.0' huggingface_hub numpy
+[   1.9m] $ /kaggle/tmp/venv/bin/python -c 'import vllm, huggingface_hub; print(vllm.__version__)'
+[   2.1m] $ /kaggle/tmp/venv/bin/python -c "from huggingface_hub import snapshot_download as s; s('hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4', local_dir='/kaggle/tmp/models/hugging-quants__Meta-Llama-3.1-8B-Instruct-AWQ-INT4')"
+[   2.5m] $ cd /kaggle/tmp/code && /kaggle/tmp/venv/bin/python -c "import vllm,torch;print('vllm',vllm.__version__,'torch',torch.__version__,torch.cuda.get_device_capability())"
+[   2.8m] vllm 0.33.0 torch 2.14.0+cu130 (7, 5)
+[   2.8m] $ cd /kaggle/tmp/code && CUDA_VISIBLE_DEVICES=0 /kaggle/tmp/venv/bin/python -m madmm.engine --jobs /kaggle/tmp/smoke.jsonl --out /kaggle/tmp/smoke_out.jsonl --model /kaggle/tmp/models/hugging-quants__Meta-Llama-3.1-8B-Instruct-AWQ-INT4 --max_model_len 4096 --max_num_seqs 4
+[   4.7m] ] Graph capturing finished in 2 secs, took 0.01 GiB
+(EngineCore pid=226) INFO 11-21 13:31:15 [gpu_worker.py:1003] CUDA graph pool memory: 0.01 GiB (actual), 0.04 GiB (estimated), difference: 0.03 GiB (350.0%).
+(EngineCore pid=226) INFO 11-21 13:31:15 [gpu_worker.py:1066] Free memory on device (14.41/14.56 GiB) on startup. Desired GPU memory utilization is (0.9, 13.11 GiB). Actual usage is 5.44 GiB for consumed memory (weights + non-torch), 1.13 GiB for peak activation, and 0.01 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=6856179917` (6.39 GiB) to fit into requested memory, or `--kv-cache-memory=8259482624` (7.69 GiB) to fully utilize gpu memory. Current kv cache memory in use is 6.54 GiB.
+(EngineCore pid=226) INFO 11-21 13:31:17 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=226) INFO 11-21 13:31:18 [core.py:405] init engine (profile, create kv cache, warmup model) took 60.78 s (compilation: 26.48 s)
+(EngineCore pid=226) INFO 11-21 13:31:18 [kernel.py:480] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=176) INFO 11-21 13:31:19 [hf.py:736] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer CachedTokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[shard 0] 1/1 req | out 6 tok | 12.1 out-tok/s | in 46 | 0.0 min
+(MainProcess pid=176) INFO 11-21 13:31:20 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=226) INFO 11-21 13:31:20 [core.py:1525] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=226) INFO 11-21 13:31:20 [core.py:1712] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=226) INFO 11-21 13:31:20 [core.py:1743] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=226) INFO 11-21 13:31:20 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+
+[   4.7m] smoke ok: ['5.', '5.']
+[   4.7m] $ uv pip freeze --python /kaggle/tmp/venv/bin/python | grep -iE '^(vllm|torch|transformers|xformers|triton)=='
+[   4.7m] using vllm==0.33.0 
+Using Python 3.12.16 environment at: /kaggle/tmp/venv
+torch==2.14.0
+transformers==5.20.2
+triton==3.8.0
+vllm==0.33.0
+
+[   4.7m] launch llama8_grid_tail gpu 0 --max_num_seqs 64 --max_model_len 8192 --chunk 64
+[   5.1m] launch llama8_grid_tail gpu 1 --max_num_seqs 64 --max_model_len 8192 --chunk 64
+[ 146.9m] task llama8_grid_tail worker 0 exit 0
+ to cover this shape/config.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer CachedTokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[shard 0] 64/333 req | out 112654 tok | 58.7 out-tok/s | in 142296 | 32.0 min
+[shard 0] 128/333 req | out 204754 tok | 61.0 out-tok/s | in 246846 | 55.9 min
+[shard 0] 192/333 req | out 274947 tok | 66.3 out-tok/s | in 321184 | 69.1 min
+[shard 0] 256/333 req | out 400649 tok | 65.6 out-tok/s | in 446851 | 101.8 min
+[shard 0] 320/333 req | out 480711 tok | 65.6 out-tok/s | in 548264 | 122.1 min
+[shard 0] 333/333 req | out 501902 tok | 64.7 out-tok/s | in 584024 | 129.3 min
+(MainProcess pid=353) INFO 11-21 15:42:17 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=388) INFO 11-21 15:42:17 [core.py:1525] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=388) INFO 11-21 15:42:17 [core.py:1712] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=388) INFO 11-21 15:42:17 [core.py:1743] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=388) INFO 11-21 15:42:17 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+
+[ 146.9m] task llama8_grid_tail worker 1 exit 0
+estructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[shard 1] 64/333 req | out 114235 tok | 55.9 out-tok/s | in 144608 | 34.0 min
+[shard 1] 128/333 req | out 207835 tok | 57.2 out-tok/s | in 254505 | 60.6 min
+[shard 1] 192/333 req | out 286308 tok | 62.9 out-tok/s | in 331076 | 75.9 min
+(EngineCore pid=474) WARNING 11-21 14:49:06 [jit_monitor.py:140] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.
+[shard 1] 256/333 req | out 403919 tok | 61.6 out-tok/s | in 473515 | 109.2 min
+[shard 1] 320/333 req | out 489459 tok | 61.2 out-tok/s | in 581995 | 133.3 min
+[shard 1] 333/333 req | out 505175 tok | 60.0 out-tok/s | in 620923 | 140.3 min
+(MainProcess pid=428) INFO 11-21 15:53:29 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=474) INFO 11-21 15:53:29 [core.py:1525] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=474) INFO 11-21 15:53:29 [core.py:1712] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=474) INFO 11-21 15:53:29 [core.py:1743] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=474) INFO 11-21 15:53:29 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+
+[ 146.9m] ALL DONE

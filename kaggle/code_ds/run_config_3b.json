@@ -1,0 +1,5 @@
+{"model": "Qwen/Qwen2.5-32B-Instruct-AWQ", "vllm_candidates": ["vllm==0.33.0", "vllm"], "total_budget_h": 11.5,
+ "tasks": [
+  {"name": "qwen32_round2", "model": "Qwen/Qwen2.5-32B-Instruct-AWQ", "jobs": "jobs/qwen32_round2.jsonl", "gpus": ["0,1"], "no_shard": true,
+   "engine_args": {"tp": 2, "max_num_seqs": 64, "max_model_len": 12288, "chunk": 64}}
+ ]}

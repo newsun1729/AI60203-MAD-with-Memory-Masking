@@ -1,0 +1,112 @@
+[   0.0m] code dir: /kaggle/input/datasets/sachetv/madmm-code | config: {"model": "Qwen/Qwen2.5-7B-Instruct-AWQ", "vllm_candidates": ["vllm==0.33.0", "vllm"], "total_budget_h": 4.0}
+[   0.1m] $ nvidia-smi --query-gpu=index,name,memory.total,driver_version --format=csv
+[   0.1m] $ nvidia-smi -L | wc -l
+[   0.1m] $ pip install -q uv
+[   0.2m] $ uv venv -q --python-preference only-managed -p 3.12 /kaggle/tmp/venv
+[   0.3m] $ uv pip install -q --python /kaggle/tmp/venv/bin/python 'vllm==0.33.0' huggingface_hub numpy
+[   5.9m] $ /kaggle/tmp/venv/bin/python -c 'import vllm, huggingface_hub; print(vllm.__version__)'
+[   6.2m] $ /kaggle/tmp/venv/bin/python -c "from huggingface_hub import snapshot_download as s; s('Qwen/Qwen2.5-7B-Instruct-AWQ', local_dir='/kaggle/tmp/models/Qwen__Qwen2.5-7B-Instruct-AWQ')"
+[   6.6m] $ cd /kaggle/tmp/code && /kaggle/tmp/venv/bin/python -c "import vllm,torch;print('vllm',vllm.__version__,'torch',torch.__version__,torch.cuda.get_device_capability())"
+[   6.8m] vllm 0.33.0 torch 2.14.0+cu130 (7, 5)
+[   6.8m] $ cd /kaggle/tmp/code && CUDA_VISIBLE_DEVICES=0 /kaggle/tmp/venv/bin/python -m madmm.engine --jobs /kaggle/tmp/smoke.jsonl --out /kaggle/tmp/smoke_out.jsonl --model /kaggle/tmp/models/Qwen__Qwen2.5-7B-Instruct-AWQ --max_model_len 4096 --max_num_seqs 4
+[   8.7m] CUDA graphs (FULL):  67%|██████▋   | 2/3 [00:00<00:00, 15.14it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 3/3 [00:00<00:00, 15.13it/s]
+(EngineCore pid=226) INFO 11-19 13:50:50 [model_runner.py:1163] Graph capturing finished in 2 secs, took 0.01 GiB
+(EngineCore pid=226) INFO 11-19 13:50:50 [gpu_worker.py:1003] CUDA graph pool memory: 0.01 GiB (actual), 0.03 GiB (estimated), difference: 0.02 GiB (300.0%).
+(EngineCore pid=226) INFO 11-19 13:50:50 [gpu_worker.py:1066] Free memory on device (14.41/14.56 GiB) on startup. Desired GPU memory utilization is (0.9, 13.11 GiB). Actual usage is 5.39 GiB for consumed memory (weights + non-torch), 1.15 GiB for peak activation, and 0.01 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=6890116301` (6.42 GiB) to fit into requested memory, or `--kv-cache-memory=8293419008` (7.72 GiB) to fully utilize gpu memory. Current kv cache memory in use is 6.57 GiB.
+(EngineCore pid=226) INFO 11-19 13:50:52 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=226) INFO 11-19 13:50:52 [core.py:405] init engine (profile, create kv cache, warmup model) took 59.59 s (compilation: 24.97 s)
+(EngineCore pid=226) INFO 11-19 13:50:52 [kernel.py:480] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=176) INFO 11-19 13:50:53 [hf.py:736] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(EngineCore pid=226) WARNING 11-19 13:50:54 [jit_monitor.py:140] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.
+[shard 0] 1/1 req | out 4 tok | 2.8 out-tok/s | in 39 | 0.0 min
+(MainProcess pid=176) INFO 11-19 13:50:54 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=226) INFO 11-19 13:50:54 [core.py:1525] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=226) INFO 11-19 13:50:54 [core.py:1712] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=226) INFO 11-19 13:50:54 [core.py:1743] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=226) INFO 11-19 13:50:54 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+
+[   8.7m] smoke ok: ['5', '5']
+[   8.7m] $ uv pip freeze --python /kaggle/tmp/venv/bin/python | grep -iE '^(vllm|torch|transformers|xformers|triton)=='
+[   8.7m] using vllm==0.33.0 
+Using Python 3.12.16 environment at: /kaggle/tmp/venv
+torch==2.14.0
+transformers==5.20.2
+triton==3.8.0
+vllm==0.33.0
+
+[   8.7m] $ /kaggle/tmp/venv/bin/python -c "from huggingface_hub import snapshot_download as s; s('Qwen/Qwen2.5-Math-PRM-7B', local_dir='/kaggle/tmp/models/Qwen__Qwen2.5-Math-PRM-7B')"
+[   9.7m] $ uv pip install -q --python /kaggle/tmp/venv/bin/python accelerate
+[  10.0m] $ cd /kaggle/tmp/code && /kaggle/tmp/venv/bin/python -m madmm.prm run jobs/prm.jsonl /kaggle/tmp/models/Qwen__Qwen2.5-Math-PRM-7B /kaggle/working/out/prm/prm.jsonl 13502 > /kaggle/working/out/prm/log_0.txt 2>&1
+[  40.6m] task prm exit 0
+6it/s]
+Loading weights:  51%|█████▏    | 174/338 [00:14<00:19,  8.34it/s]
+Loading weights:  54%|█████▍    | 183/338 [00:15<00:16,  9.15it/s]
+Loading weights:  55%|█████▍    | 185/338 [00:16<00:19,  7.85it/s]
+Loading weights:  58%|█████▊    | 195/338 [00:17<00:18,  7.60it/s]
+Loading weights:  61%|██████    | 207/338 [00:18<00:15,  8.60it/s]
+Loading weights:  62%|██████▏   | 209/338 [00:19<00:17,  7.43it/s]
+Loading weights:  65%|██████▍   | 219/338 [00:20<00:14,  8.29it/s]
+Loading weights:  65%|██████▌   | 220/338 [00:20<00:15,  7.69it/s]
+Loading weights:  65%|██████▌   | 221/338 [00:21<00:17,  6.51it/s]
+Loading weights:  68%|██████▊   | 231/338 [00:22<00:14,  7.49it/s]
+Loading weights:  69%|██████▊   | 232/338 [00:22<00:14,  7.41it/s]
+Loading weights:  69%|██████▉   | 233/338 [00:22<00:14,  7.39it/s]
+Loading weights:  72%|███████▏  | 243/338 [00:23<00:08, 11.14it/s]
+Loading weights:  72%|███████▏  | 245/338 [00:23<00:07, 11.68it/s]
+Loading weights:  75%|███████▌  | 255/338 [00:23<00:04, 18.75it/s]
+Loading weights:  76%|███████▋  | 258/338 [00:23<00:04, 16.95it/s]
+Loading weights:  79%|███████▉  | 267/338 [00:24<00:04, 15.47it/s]
+Loading weights:  80%|███████▉  | 269/338 [00:24<00:05, 12.53it/s]
+Loading weights:  83%|████████▎ | 279/338 [00:24<00:03, 19.05it/s]
+Loading weights:  83%|████████▎ | 282/338 [00:26<00:07,  7.78it/s]
+Loading weights:  86%|████████▌ | 291/338 [00:27<00:05,  8.65it/s]
+Loading weights:  87%|████████▋ | 293/338 [00:28<00:06,  6.57it/s]
+Loading weights:  90%|████████▉ | 303/338 [00:29<00:04,  7.16it/s]
+Loading weights:  90%|█████████ | 305/338 [00:29<00:04,  7.66it/s]
+Loading weights:  93%|█████████▎| 315/338 [00:31<00:03,  6.83it/s]
+Loading weights:  94%|█████████▍| 317/338 [00:31<00:03,  6.33it/s]
+Loading weights:  97%|█████████▋| 327/338 [00:32<00:01,  7.72it/s]
+Loading weights:  97%|█████████▋| 328/338 [00:32<00:01,  7.11it/s]
+Loading weights: 100%|██████████| 338/338 [00:33<00:00, 10.23it/s]
+[transformers] [1mQwen2Model LOAD REPORT[0m from: /kaggle/tmp/models/Qwen__Qwen2.5-Math-PRM-7B
+Key                 | Status     |  | 
+--------------------+------------+--+-
+score.{0, 2}.weight | UNEXPECTED |  | 
+score.{0, 2}.bias   | UNEXPECTED |  | 
+lm_head.weight      | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+5601 to score, 0 already done
+228/5601 in 1.1 min
+414/5601 in 1.4 min
+615/5601 in 1.8 min
+800/5601 in 2.3 min
+1000/5601 in 2.8 min
+1214/5601 in 3.4 min
+1417/5601 in 4.0 min
+1611/5601 in 4.6 min
+1816/5601 in 5.3 min
+2013/5601 in 6.0 min
+2202/5601 in 6.7 min
+2402/5601 in 7.5 min
+2616/5601 in 8.3 min
+2802/5601 in 9.1 min
+3000/5601 in 9.9 min
+3205/5601 in 10.9 min
+3403/5601 in 11.8 min
+3610/5601 in 12.8 min
+3805/5601 in 13.8 min
+4005/5601 in 14.9 min
+4207/5601 in 16.0 min
+4408/5601 in 17.2 min
+4604/5601 in 18.5 min
+4801/5601 in 20.0 min
+5005/5601 in 21.7 min
+5200/5601 in 23.8 min
+5400/5601 in 26.5 min
+5600/5601 in 30.5 min
+done 5601
+
+[  40.6m] ALL DONE

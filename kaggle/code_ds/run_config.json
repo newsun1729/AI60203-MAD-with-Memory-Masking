@@ -1,0 +1,17 @@
+{"model": "microsoft/Phi-4-mini-instruct", "vllm_candidates": ["vllm==0.33.0", "vllm"], "total_budget_h": 11.3,
+ "tasks": [
+  {"name": "phi4_round2", "model": "microsoft/Phi-4-mini-instruct", "jobs": "jobs/phi4_round2.jsonl",
+   "engine_args": {"max_num_seqs": 64, "max_model_len": 16384, "chunk": 96}},
+  {"name": "phi4_het", "model": "microsoft/Phi-4-mini-instruct", "jobs": "jobs/het.jsonl",
+   "engine_args": {"max_num_seqs": 64, "max_model_len": 16384, "chunk": 96}},
+  {"name": "rm_phi4", "model": "microsoft/Phi-4-mini-instruct",
+   "cmd": "-c \"import shutil; shutil.rmtree('/kaggle/tmp/models/microsoft__Phi-4-mini-instruct', ignore_errors=True); print('removed')\""},
+  {"name": "llama8_round2", "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4", "jobs": "jobs/llama8_round2.jsonl",
+   "engine_args": {"max_num_seqs": 48, "max_model_len": 16384, "chunk": 64}},
+  {"name": "llama8_het", "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4", "jobs": "jobs/het.jsonl",
+   "engine_args": {"max_num_seqs": 48, "max_model_len": 16384, "chunk": 64}},
+  {"name": "rm_llama8", "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+   "cmd": "-c \"import shutil; shutil.rmtree('/kaggle/tmp/models/hugging-quants__Meta-Llama-3.1-8B-Instruct-AWQ-INT4', ignore_errors=True); print('removed')\""},
+  {"name": "qwen7_het", "model": "Qwen/Qwen2.5-7B-Instruct-AWQ", "jobs": "jobs/het.jsonl",
+   "engine_args": {"max_num_seqs": 48, "max_model_len": 16384, "chunk": 64}}
+ ]}

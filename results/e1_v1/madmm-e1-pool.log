@@ -1,0 +1,226 @@
+[{"stream_name":"stdout","time":1.047132443,"data":"[   0.0m] code dir: /kaggle/input/datasets/sachetv/madmm-code | config: {\"model\": \"Qwen/Qwen2.5-7B-Instruct-AWQ\", \"vllm_candidates\": [\"vllm\", \"vllm==0.10.1.1\", \"vllm==0.8.5.post1\"], \"total_budget_h\": 11.4}\n"}
+,{"stream_name":"stdout","time":1.382451622,"data":"[   0.0m] $ nvidia-smi --query-gpu=index,name,memory.total,driver_version --format=csv\n"}
+,{"stream_name":"stdout","time":1.41731429,"data":"index, name, memory.total [MiB], driver_version\n"}
+,{"stream_name":"stdout","time":1.417336567,"data":"0, Tesla T4, 15360 MiB, 580.178.04\n"}
+,{"stream_name":"stdout","time":1.417341221,"data":"1, Tesla T4, 15360 MiB, 580.178.04\n"}
+,{"stream_name":"stdout","time":1.423760374,"data":"[   0.0m] $ nvidia-smi -L | wc -l\n"}
+,{"stream_name":"stdout","time":1.460243782,"data":"[   0.0m] $ pip install -q uv\n"}
+,{"stream_name":"stdout","time":6.474653075,"data":"[   0.1m] $ uv venv -q -p 3.11 /kaggle/tmp/venv || uv venv -q /kaggle/tmp/venv\n"}
+,{"stream_name":"stdout","time":7.887528361,"data":"[   0.1m] $ VIRTUAL_ENV=/kaggle/tmp/venv uv pip install -q 'vllm' 'huggingface_hub[hf_transfer]' numpy sympy==1.13.1 latex2sympy2==1.9.1 regex tqdm pyyaml\n"}
+,{"stream_name":"stderr","time":15.000868345,"data":"error: Failed to build `outlines-core==0.1.26`\n"}
+,{"stream_name":"stderr","time":15.000896926,"data":"  cause: The build backend returned an error\n"}
+,{"stream_name":"stderr","time":15.001062045,"data":"  cause: Call to `setuptools.build_meta.build_wheel` failed (exit status: 1)\n"}
+,{"stream_name":"stderr","time":15.00108667,"data":"\n"}
+,{"stream_name":"stderr","time":15.001094268,"data":"         [stdout]\n"}
+,{"stream_name":"stderr","time":15.001100867,"data":"         running bdist_wheel\n"}
+,{"stream_name":"stderr","time":15.001319665,"data":"         running build\n"}
+,{"stream_name":"stderr","time":15.001328792,"data":"         running build_py\n"}
+,{"stream_name":"stderr","time":15.001334918,"data":"         creating build/lib.linux-x86_64-cpython-313/outlines_core\n"}
+,{"stream_name":"stderr","time":15.001340902,"data":"         copying python/outlines_core/__init__.py -\u003e build/lib.linux-x86_64-cpython-313/outlines_core\n"}
+,{"stream_name":"stderr","time":15.001347086,"data":"         copying python/outlines_core/_version.py -\u003e build/lib.linux-x86_64-cpython-313/outlines_core\n"}
+,{"stream_name":"stderr","time":15.001353046,"data":"         running egg_info\n"}
+,{"stream_name":"stderr","time":15.001358904,"data":"         writing python/outlines_core.egg-info/PKG-INFO\n"}
+,{"stream_name":"stderr","time":15.001364545,"data":"         writing dependency_links to python/outlines_core.egg-info/dependency_links.txt\n"}
+,{"stream_name":"stderr","time":15.001370656,"data":"         writing requirements to python/outlines_core.egg-info/requires.txt\n"}
+,{"stream_name":"stderr","time":15.001396105,"data":"         writing top-level names to python/outlines_core.egg-info/top_level.txt\n"}
+,{"stream_name":"stderr","time":15.001402386,"data":"         reading manifest file 'python/outlines_core.egg-info/SOURCES.txt'\n"}
+,{"stream_name":"stderr","time":15.001407922,"data":"         adding license file 'LICENSE'\n"}
+,{"stream_name":"stderr","time":15.00219435,"data":"         writing manifest file 'python/outlines_core.egg-info/SOURCES.txt'\n"}
+,{"stream_name":"stderr","time":15.002208992,"data":"         copying python/outlines_core/py.typed -\u003e build/lib.linux-x86_64-cpython-313/outlines_core\n"}
+,{"stream_name":"stderr","time":15.002215111,"data":"         creating build/lib.linux-x86_64-cpython-313/outlines_core/fsm\n"}
+,{"stream_name":"stderr","time":15.002220589,"data":"         copying python/outlines_core/fsm/__init__.py -\u003e build/lib.linux-x86_64-cpython-313/outlines_core/fsm\n"}
+,{"stream_name":"stderr","time":15.002236752,"data":"         copying python/outlines_core/fsm/guide.py -\u003e build/lib.linux-x86_64-cpython-313/outlines_core/fsm\n"}
+,{"stream_name":"stderr","time":15.002241426,"data":"         copying python/outlines_core/fsm/json_schema.py -\u003e build/lib.linux-x86_64-cpython-313/outlines_core/fsm\n"}
+,{"stream_name":"stderr","time":15.002245569,"data":"         copying python/outlines_core/fsm/outlines_core_rs.pyi -\u003e build/lib.linux-x86_64-cpython-313/outlines_core/fsm\n"}
+,{"stream_name":"stderr","time":15.002250013,"data":"         copying python/outlines_core/fsm/regex.py -\u003e build/lib.linux-x86_64-cpython-313/outlines_core/fsm\n"}
+,{"stream_name":"stderr","time":15.002272046,"data":"         running build_ext\n"}
+,{"stream_name":"stderr","time":15.002276907,"data":"         running build_rust\n"}
+,{"stream_name":"stderr","time":15.002281945,"data":"\n"}
+,{"stream_name":"stderr","time":15.002286575,"data":"         [stderr]\n"}
+,{"stream_name":"stderr","time":15.00229151,"data":"         Error in sitecustomize; set PYTHONVERBOSE for traceback:\n"}
+,{"stream_name":"stderr","time":15.002296597,"data":"         ModuleNotFoundError: No module named 'wrapt'\n"}
+,{"stream_name":"stderr","time":15.002301741,"data":"         /root/.cache/uv/builds-v0/.tmphi4PH1/lib/python3.13/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: SetuptoolsDeprecationWarning: `project.license` as a TOML table is deprecated\n"}
+,{"stream_name":"stderr","time":15.002308845,"data":"         !!\n"}
+,{"stream_name":"stderr","time":15.002313743,"data":"\n"}
+,{"stream_name":"stderr","time":15.002318541,"data":"                 ********************************************************************************\n"}
+,{"stream_name":"stderr","time":15.002323685,"data":"                 Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools\u003e=77.0.0).\n"}
+,{"stream_name":"stderr","time":15.002329234,"data":"\n"}
+,{"stream_name":"stderr","time":15.002333918,"data":"                 By 2027-Feb-18, you need to update your project and remove deprecated calls\n"}
+,{"stream_name":"stderr","time":15.002339206,"data":"                 or your builds will no longer be supported.\n"}
+,{"stream_name":"stderr","time":15.002344391,"data":"\n"}
+,{"stream_name":"stderr","time":15.00235622,"data":"                 See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.\n"}
+,{"stream_name":"stderr","time":15.002361485,"data":"                 ********************************************************************************\n"}
+,{"stream_name":"stderr","time":15.002366908,"data":"\n"}
+,{"stream_name":"stderr","time":15.002371661,"data":"         !!\n"}
+,{"stream_name":"stderr","time":15.002376468,"data":"           corresp(dist, value, root_dir)\n"}
+,{"stream_name":"stderr","time":15.002381561,"data":"         /root/.cache/uv/builds-v0/.tmphi4PH1/lib/python3.13/site-packages/setuptools/command/build_py.py:215: _Warning: Package 'outlines_core.fsm' is absent from the `packages` configuration.\n"}
+,{"stream_name":"stderr","time":15.002387034,"data":"         !!\n"}
+,{"stream_name":"stderr","time":15.002392031,"data":"\n"}
+,{"stream_name":"stderr","time":15.002397981,"data":"                 ********************************************************************************\n"}
+,{"stream_name":"stderr","time":15.002403323,"data":"                 ############################\n"}
+,{"stream_name":"stderr","time":15.002413341,"data":"                 # Package would be ignored #\n"}
+,{"stream_name":"stderr","time":15.002418562,"data":"                 ############################\n"}
+,{"stream_name":"stderr","time":15.002423459,"data":"                 Python recognizes 'outlines_core.fsm' as an importable package[^1],\n"}
+,{"stream_name":"stderr","time":15.002428476,"data":"                 but it is absent from setuptools' `packages` configuration.\n"}
+,{"stream_name":"stderr","time":15.002432991,"data":"\n"}
+,{"stream_name":"stderr","time":15.002437278,"data":"                 This leads to an ambiguous overall configuration. If you want to distribute this\n"}
+,{"stream_name":"stderr","time":15.002441794,"data":"                 package, please make sure that 'outlines_core.fsm' is explicitly added\n"}
+,{"stream_name":"stderr","time":15.002446346,"data":"                 to the `packages` configuration field.\n"}
+,{"stream_name":"stderr","time":15.002450861,"data":"\n"}
+,{"stream_name":"stderr","time":15.002455385,"data":"                 Alternatively, you can also rely on setuptools' discovery methods\n"}
+,{"stream_name":"stderr","time":15.002460204,"data":"                 (for example by using `find_namespace_packages(...)`/`find_namespace:`\n"}
+,{"stream_name":"stderr","time":15.002465216,"data":"                 instead of `find_packages(...)`/`find:`).\n"}
+,{"stream_name":"stderr","time":15.002470067,"data":"\n"}
+,{"stream_name":"stderr","time":15.002475228,"data":"                 You can read more about \"package discovery\" on setuptools documentation page:\n"}
+,{"stream_name":"stderr","time":15.002480631,"data":"\n"}
+,{"stream_name":"stderr","time":15.002485152,"data":"                 - https://setuptools.pypa.io/en/latest/userguide/package_discovery.html\n"}
+,{"stream_name":"stderr","time":15.002490365,"data":"\n"}
+,{"stream_name":"stderr","time":15.002494896,"data":"                 If you don't want 'outlines_core.fsm' to be distributed and are\n"}
+,{"stream_name":"stderr","time":15.002499934,"data":"                 already explicitly excluding 'outlines_core.fsm' via\n"}
+,{"stream_name":"stderr","time":15.002504787,"data":"                 `find_namespace_packages(...)/find_namespace` or `find_packages(...)/find`,\n"}
+,{"stream_name":"stderr","time":15.002510194,"data":"                 you can try to use `exclude_package_data`, or `include-package-data=False` in\n"}
+,{"stream_name":"stderr","time":15.002515266,"data":"                 combination with a more fine grained `package-data` configuration.\n"}
+,{"stream_name":"stderr","time":15.002520476,"data":"\n"}
+,{"stream_name":"stderr","time":15.00252516,"data":"                 You can read more about \"package data files\" on setuptools documentation page:\n"}
+,{"stream_name":"stderr","time":15.002530779,"data":"\n"}
+,{"stream_name":"stderr","time":15.002535601,"data":"                 - https://setuptools.pypa.io/en/latest/userguide/datafiles.html\n"}
+,{"stream_name":"stderr","time":15.0025409,"data":"\n"}
+,{"stream_name":"stderr","time":15.002545663,"data":"\n"}
+,{"stream_name":"stderr","time":15.002550466,"data":"                 [^1]: For Python, any directory (with suitable naming) can be imported,\n"}
+,{"stream_name":"stderr","time":15.002555551,"data":"                       even if it does not contain any `.py` files.\n"}
+,{"stream_name":"stderr","time":15.002560631,"data":"                       On the other hand, currently there is no concept of package data\n"}
+,{"stream_name":"stderr","time":15.002565852,"data":"                       directory, all directories are treated like packages.\n"}
+,{"stream_name":"stderr","time":15.00257203,"data":"                 ********************************************************************************\n"}
+,{"stream_name":"stderr","time":15.002581377,"data":"\n"}
+,{"stream_name":"stderr","time":15.002586335,"data":"         !!\n"}
+,{"stream_name":"stderr","time":15.002591173,"data":"           check.warn(importable)\n"}
+,{"stream_name":"stderr","time":15.002596116,"data":"         error: can't find Rust compiler\n"}
+,{"stream_name":"stderr","time":15.002600958,"data":"\n"}
+,{"stream_name":"stderr","time":15.002605892,"data":"         If you are using an outdated pip version, it is possible a prebuilt wheel is available for this package but pip is not able to install from it. Installing from the wheel would avoid the need for a Rust compiler.\n"}
+,{"stream_name":"stderr","time":15.002611409,"data":"\n"}
+,{"stream_name":"stderr","time":15.002616196,"data":"         To update pip, run:\n"}
+,{"stream_name":"stderr","time":15.002621322,"data":"\n"}
+,{"stream_name":"stderr","time":15.002626306,"data":"             pip install --upgrade pip\n"}
+,{"stream_name":"stderr","time":15.002631264,"data":"\n"}
+,{"stream_name":"stderr","time":15.002636008,"data":"         and then retry package installation.\n"}
+,{"stream_name":"stderr","time":15.002641015,"data":"\n"}
+,{"stream_name":"stderr","time":15.002646379,"data":"         If you did intend to build this package from source, try installing a Rust compiler from your system package manager and ensure it is on the PATH during installation. Alternatively, rustup (available at https://rustup.rs) is the recommended way to download and update the Rust compiler toolchain.\n"}
+,{"stream_name":"stderr","time":15.002652581,"data":"\n"}
+,{"stream_name":"stderr","time":15.002892297,"data":"hint: `outlines-core` (v0.1.26) was included because `vllm` (v0.8.5.post1) depends on `outlines` (v0.1.11) which depends on `outlines-core`\n"}
+,{"stream_name":"stderr","time":15.002907319,"data":"\n"}
+,{"stream_name":"stderr","time":15.002923646,"data":"hint: Build failures usually indicate a problem with the package or the build environment\n"}
+,{"stream_name":"stdout","time":15.017973611,"data":"[   0.2m] candidate failed: vllm RuntimeError(\"command failed (1): VIRTUAL_ENV=/kaggle/tmp/venv uv pip install -q 'vllm' 'huggingface_hub[hf_transfer]' numpy sympy==1.13.1 latex2sympy2==1.9.1 regex tqdm pyyaml\\n\")\n"}
+,{"stream_name":"stdout","time":15.018849674,"data":"[   0.2m] $ uv venv -q -p 3.11 /kaggle/tmp/venv || uv venv -q /kaggle/tmp/venv\n"}
+,{"stream_name":"stdout","time":15.204790818,"data":"[   0.2m] $ VIRTUAL_ENV=/kaggle/tmp/venv uv pip install -q 'vllm==0.10.1.1' 'huggingface_hub[hf_transfer]' numpy sympy==1.13.1 latex2sympy2==1.9.1 regex tqdm pyyaml\n"}
+,{"stream_name":"stderr","time":15.333878499,"data":"error: No solution found when resolving dependencies\n"}
+,{"stream_name":"stderr","time":15.333905722,"data":"  cause: Because torch==2.7.1 depends on sympy\u003e=1.13.3 and vllm==0.10.1.1 depends on torch==2.7.1, we can conclude that vllm==0.10.1.1 depends on sympy\u003e=1.13.3.\n"}
+,{"stream_name":"stderr","time":15.333911423,"data":"         And because you require vllm==0.10.1.1 and sympy==1.13.1, we can conclude that your requirements are unsatisfiable.\n"}
+,{"stream_name":"stdout","time":15.337340492,"data":"[   0.2m] candidate failed: vllm==0.10.1.1 RuntimeError(\"command failed (1): VIRTUAL_ENV=/kaggle/tmp/venv uv pip install -q 'vllm==0.10.1.1' 'huggingface_hub[hf_transfer]' numpy sympy==1.13.1 latex2sympy2==1.9.1 regex tqdm pyyaml\\n\")\n"}
+,{"stream_name":"stdout","time":15.33798655,"data":"[   0.2m] $ uv venv -q -p 3.11 /kaggle/tmp/venv || uv venv -q /kaggle/tmp/venv\n"}
+,{"stream_name":"stdout","time":15.349936284,"data":"[   0.2m] $ VIRTUAL_ENV=/kaggle/tmp/venv uv pip install -q 'vllm==0.8.5.post1' 'huggingface_hub[hf_transfer]' numpy sympy==1.13.1 latex2sympy2==1.9.1 regex tqdm pyyaml\n"}
+,{"stream_name":"stderr","time":17.013267603,"data":"error: Failed to build `outlines-core==0.1.26`\n"}
+,{"stream_name":"stderr","time":17.013290245,"data":"  cause: The build backend returned an error\n"}
+,{"stream_name":"stderr","time":17.013295743,"data":"  cause: Call to `setuptools.build_meta.build_wheel` failed (exit status: 1)\n"}
+,{"stream_name":"stderr","time":17.013300023,"data":"\n"}
+,{"stream_name":"stderr","time":17.013303832,"data":"         [stdout]\n"}
+,{"stream_name":"stderr","time":17.013324137,"data":"         running bdist_wheel\n"}
+,{"stream_name":"stderr","time":17.013329152,"data":"         running build\n"}
+,{"stream_name":"stderr","time":17.013333099,"data":"         running build_py\n"}
+,{"stream_name":"stderr","time":17.013337604,"data":"         copying python/outlines_core/_version.py -\u003e build/lib.linux-x86_64-cpython-313/outlines_core\n"}
+,{"stream_name":"stderr","time":17.013341975,"data":"         running egg_info\n"}
+,{"stream_name":"stderr","time":17.013345476,"data":"         writing python/outlines_core.egg-info/PKG-INFO\n"}
+,{"stream_name":"stderr","time":17.013349525,"data":"         writing dependency_links to python/outlines_core.egg-info/dependency_links.txt\n"}
+,{"stream_name":"stderr","time":17.01335412,"data":"         writing requirements to python/outlines_core.egg-info/requires.txt\n"}
+,{"stream_name":"stderr","time":17.01335822,"data":"         writing top-level names to python/outlines_core.egg-info/top_level.txt\n"}
+,{"stream_name":"stderr","time":17.013361976,"data":"         reading manifest file 'python/outlines_core.egg-info/SOURCES.txt'\n"}
+,{"stream_name":"stderr","time":17.013365655,"data":"         adding license file 'LICENSE'\n"}
+,{"stream_name":"stderr","time":17.013369347,"data":"         writing manifest file 'python/outlines_core.egg-info/SOURCES.txt'\n"}
+,{"stream_name":"stderr","time":17.013373232,"data":"         running build_ext\n"}
+,{"stream_name":"stderr","time":17.013376836,"data":"         running build_rust\n"}
+,{"stream_name":"stderr","time":17.013380532,"data":"\n"}
+,{"stream_name":"stderr","time":17.013384138,"data":"         [stderr]\n"}
+,{"stream_name":"stderr","time":17.013388043,"data":"         Error in sitecustomize; set PYTHONVERBOSE for traceback:\n"}
+,{"stream_name":"stderr","time":17.013392212,"data":"         ModuleNotFoundError: No module named 'wrapt'\n"}
+,{"stream_name":"stderr","time":17.013396687,"data":"         /root/.cache/uv/builds-v0/.tmppJhO4V/lib/python3.13/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: SetuptoolsDeprecationWarning: `project.license` as a TOML table is deprecated\n"}
+,{"stream_name":"stderr","time":17.01340109,"data":"         !!\n"}
+,{"stream_name":"stderr","time":17.013404763,"data":"\n"}
+,{"stream_name":"stderr","time":17.013408494,"data":"                 ********************************************************************************\n"}
+,{"stream_name":"stderr","time":17.013419663,"data":"                 Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools\u003e=77.0.0).\n"}
+,{"stream_name":"stderr","time":17.013424797,"data":"\n"}
+,{"stream_name":"stderr","time":17.013428557,"data":"                 By 2027-Feb-18, you need to update your project and remove deprecated calls\n"}
+,{"stream_name":"stderr","time":17.013432635,"data":"                 or your builds will no longer be supported.\n"}
+,{"stream_name":"stderr","time":17.013446196,"data":"\n"}
+,{"stream_name":"stderr","time":17.013450449,"data":"                 See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.\n"}
+,{"stream_name":"stderr","time":17.013455209,"data":"                 ********************************************************************************\n"}
+,{"stream_name":"stderr","time":17.013459035,"data":"\n"}
+,{"stream_name":"stderr","time":17.013462896,"data":"         !!\n"}
+,{"stream_name":"stderr","time":17.013466545,"data":"           corresp(dist, value, root_dir)\n"}
+,{"stream_name":"stderr","time":17.01347261,"data":"         /root/.cache/uv/builds-v0/.tmppJhO4V/lib/python3.13/site-packages/setuptools/command/build_py.py:215: _Warning: Package 'outlines_core.fsm' is absent from the `packages` configuration.\n"}
+,{"stream_name":"stderr","time":17.013476989,"data":"         !!\n"}
+,{"stream_name":"stderr","time":17.013480267,"data":"\n"}
+,{"stream_name":"stderr","time":17.013483787,"data":"                 ********************************************************************************\n"}
+,{"stream_name":"stderr","time":17.013487749,"data":"                 ############################\n"}
+,{"stream_name":"stderr","time":17.013491518,"data":"                 # Package would be ignored #\n"}
+,{"stream_name":"stderr","time":17.01349539,"data":"                 ############################\n"}
+,{"stream_name":"stderr","time":17.013499127,"data":"                 Python recognizes 'outlines_core.fsm' as an importable package[^1],\n"}
+,{"stream_name":"stderr","time":17.013503035,"data":"                 but it is absent from setuptools' `packages` configuration.\n"}
+,{"stream_name":"stderr","time":17.013506978,"data":"\n"}
+,{"stream_name":"stderr","time":17.013510818,"data":"                 This leads to an ambiguous overall configuration. If you want to distribute this\n"}
+,{"stream_name":"stderr","time":17.013514643,"data":"                 package, please make sure that 'outlines_core.fsm' is explicitly added\n"}
+,{"stream_name":"stderr","time":17.013518337,"data":"                 to the `packages` configuration field.\n"}
+,{"stream_name":"stderr","time":17.0135219,"data":"\n"}
+,{"stream_name":"stderr","time":17.013525512,"data":"                 Alternatively, you can also rely on setuptools' discovery methods\n"}
+,{"stream_name":"stderr","time":17.01352914,"data":"                 (for example by using `find_namespace_packages(...)`/`find_namespace:`\n"}
+,{"stream_name":"stderr","time":17.01353319,"data":"                 instead of `find_packages(...)`/`find:`).\n"}
+,{"stream_name":"stderr","time":17.013536541,"data":"\n"}
+,{"stream_name":"stderr","time":17.014415177,"data":"                 You can read more about \"package discovery\" on setuptools documentation page:\n"}
+,{"stream_name":"stderr","time":17.014553232,"data":"\n"}
+,{"stream_name":"stderr","time":17.014852418,"data":"                 - https://setuptools.pypa.io/en/latest/userguide/package_discovery.html\n"}
+,{"stream_name":"stderr","time":17.015234197,"data":"\n"}
+,{"stream_name":"stderr","time":17.015246304,"data":"                 If you don't want 'outlines_core.fsm' to be distributed and are\n"}
+,{"stream_name":"stderr","time":17.015251186,"data":"                 already explicitly excluding 'outlines_core.fsm' via\n"}
+,{"stream_name":"stderr","time":17.015255169,"data":"                 `find_namespace_packages(...)/find_namespace` or `find_packages(...)/find`,\n"}
+,{"stream_name":"stderr","time":17.015259216,"data":"                 you can try to use `exclude_package_data`, or `include-package-data=False` in\n"}
+,{"stream_name":"stderr","time":17.015271666,"data":"                 combination with a more fine grained `package-data` configuration.\n"}
+,{"stream_name":"stderr","time":17.015275938,"data":"\n"}
+,{"stream_name":"stderr","time":17.015279751,"data":"                 You can read more about \"package data files\" on setuptools documentation page:\n"}
+,{"stream_name":"stderr","time":17.015284037,"data":"\n"}
+,{"stream_name":"stderr","time":17.015287644,"data":"                 - https://setuptools.pypa.io/en/latest/userguide/datafiles.html\n"}
+,{"stream_name":"stderr","time":17.015291558,"data":"\n"}
+,{"stream_name":"stderr","time":17.015295152,"data":"\n"}
+,{"stream_name":"stderr","time":17.015298813,"data":"                 [^1]: For Python, any directory (with suitable naming) can be imported,\n"}
+,{"stream_name":"stderr","time":17.015303083,"data":"                       even if it does not contain any `.py` files.\n"}
+,{"stream_name":"stderr","time":17.01530745,"data":"                       On the other hand, currently there is no concept of package data\n"}
+,{"stream_name":"stderr","time":17.015311246,"data":"                       directory, all directories are treated like packages.\n"}
+,{"stream_name":"stderr","time":17.015315386,"data":"                 ********************************************************************************\n"}
+,{"stream_name":"stderr","time":17.015319394,"data":"\n"}
+,{"stream_name":"stderr","time":17.015323626,"data":"         !!\n"}
+,{"stream_name":"stderr","time":17.015327874,"data":"           check.warn(importable)\n"}
+,{"stream_name":"stderr","time":17.015331854,"data":"         error: can't find Rust compiler\n"}
+,{"stream_name":"stderr","time":17.015335814,"data":"\n"}
+,{"stream_name":"stderr","time":17.015339434,"data":"         If you are using an outdated pip version, it is possible a prebuilt wheel is available for this package but pip is not able to install from it. Installing from the wheel would avoid the need for a Rust compiler.\n"}
+,{"stream_name":"stderr","time":17.015343613,"data":"\n"}
+,{"stream_name":"stderr","time":17.015347111,"data":"         To update pip, run:\n"}
+,{"stream_name":"stderr","time":17.015350759,"data":"\n"}
+,{"stream_name":"stderr","time":17.015354339,"data":"             pip install --upgrade pip\n"}
+,{"stream_name":"stderr","time":17.015358021,"data":"\n"}
+,{"stream_name":"stderr","time":17.015361744,"data":"         and then retry package installation.\n"}
+,{"stream_name":"stderr","time":17.015365468,"data":"\n"}
+,{"stream_name":"stderr","time":17.015370074,"data":"         If you did intend to build this package from source, try installing a Rust compiler from your system package manager and ensure it is on the PATH during installation. Alternatively, rustup (available at https://rustup.rs) is the recommended way to download and update the Rust compiler toolchain.\n"}
+,{"stream_name":"stderr","time":17.015374598,"data":"\n"}
+,{"stream_name":"stderr","time":17.01636833,"data":"hint: `outlines-core` (v0.1.26) was included because `vllm` (v0.8.5.post1) depends on `outlines` (v0.1.11) which depends on `outlines-core`\n"}
+,{"stream_name":"stderr","time":17.016384314,"data":"\n"}
+,{"stream_name":"stderr","time":17.01647581,"data":"hint: Build failures usually indicate a problem with the package or the build environment\n"}
+,{"stream_name":"stdout","time":17.020310306,"data":"[   0.3m] candidate failed: vllm==0.8.5.post1 RuntimeError(\"command failed (1): VIRTUAL_ENV=/kaggle/tmp/venv uv pip install -q 'vllm==0.8.5.post1' 'huggingface_hub[hf_transfer]' numpy sympy==1.13.1 latex2sympy2==1.9.1 regex tqdm pyyaml\\n\")\n"}
+,{"stream_name":"stderr","time":17.020887183,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":17.021160774,"data":"  File \"/kaggle/src/script.py\", line 95, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":17.02117455,"data":"    assert ok_spec, \"no vLLM candidate worked\"\n"}
+,{"stream_name":"stderr","time":17.021179457,"data":"           ^^^^^^^\n"}
+,{"stream_name":"stderr","time":17.021183541,"data":"AssertionError: no vLLM candidate worked\n"}
+,{"stream_name":"stderr","time":19.046222183,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":19.046249289,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":19.307984225,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":19.308008056,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":20.176278279,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":21.045384477,"data":"[NbConvertApp] Writing 309062 bytes to __results__.html\n"}
+]

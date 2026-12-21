@@ -1,0 +1,12 @@
+MAD        predicted 66.6  measured 67.4
+   by #correct in R1 (pred/meas): {0: (np.float64(4.9), np.float64(8.7)), 1: (np.float64(54.8), np.float64(62.8)), 2: (np.float64(99.6), np.float64(92.1)), 3: (np.float64(100.0), np.float64(100.0))}
+MAD-M2(O)  predicted 66.1  measured 66.3
+   by #correct in R1 (pred/meas): {0: (np.float64(9.0), np.float64(11.2)), 1: (np.float64(58.6), np.float64(57.8)), 2: (np.float64(89.1), np.float64(86.8)), 3: (np.float64(99.6), np.float64(99.9))}
+MAD-M2(S)  predicted 68.1  measured 66.5
+   by #correct in R1 (pred/meas): {0: (np.float64(5.9), np.float64(6.8)), 1: (np.float64(64.4), np.float64(59.6)), 2: (np.float64(98.6), np.float64(92.7)), 3: (np.float64(100.0), np.float64(99.9))}
+oracle     predicted 73.0  measured nan
+   by #correct in R1 (pred/meas): {0: (np.float64(6.0), None), 1: (np.float64(95.3), None), 2: (np.float64(100.0), None), 3: (np.float64(100.0), None)}
+--- agent level (mean #correct of 3 in round 2 / 3)
+MAD {0: (np.float64(12.1), np.float64(9.3), 644), 1: (np.float64(53.4), np.float64(61.1), 339), 2: (np.float64(96.5), np.float64(91.6), 455), 3: (np.float64(100.0), np.float64(99.9), 862), 'all': (np.float64(67.8), np.float64(67.1), 2300)}
+MAD-M2(O) {0: (np.float64(17.2), np.float64(10.6), 644), 1: (np.float64(58.6), np.float64(57.2), 339), 2: (np.float64(84.8), np.float64(87.1), 455), 3: (np.float64(96.9), np.float64(99.7), 862), 'all': (np.float64(66.5), np.float64(66.0), 2300)}
+MAD-M2(S) {0: (np.float64(13.3), np.float64(8.0), 644), 1: (np.float64(61.3), np.float64(59.0), 339), 2: (np.float64(95.6), np.float64(91.8), 455), 3: (np.float64(99.8), np.float64(99.8), 862), 'all': (np.float64(69.1), np.float64(66.5), 2300)}

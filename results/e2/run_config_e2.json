@@ -1,0 +1,16 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+  "vllm_candidates": ["vllm==0.33.0", "vllm"],
+  "total_budget_h": 11.4,
+  "tasks": [
+    {"name": "e2_stage1", "jobs": "jobs/e2_stage1.jsonl",
+     "engine_args": {"max_num_seqs": 64, "max_model_len": 20480, "chunk": 96}},
+    {"name": "m2s", "jobs": "jobs/m2s.jsonl",
+     "pre_cmd": "-m madmm.build_round2 stage2m jobs/mems.jsonl '{WORK}/out/e2_stage1/*.jsonl' jobs/m2s.jsonl",
+     "engine_args": {"max_num_seqs": 64, "max_model_len": 20480, "chunk": 96}},
+    {"name": "e3e4", "jobs": "jobs/e3e4.jsonl",
+     "engine_args": {"max_num_seqs": 64, "max_model_len": 20480, "chunk": 96}},
+    {"name": "ptrue", "jobs": "jobs/ptrue.jsonl",
+     "engine_args": {"max_num_seqs": 128, "max_model_len": 12288, "chunk": 512}}
+  ]
+}

@@ -1,0 +1,13 @@
+[   0.0m] code dir: /kaggle/input/datasets/sachetv/madmm-code | config: {"model": "Qwen/Qwen2.5-7B-Instruct-AWQ", "vllm_candidates": ["vllm", "vllm==0.10.1.1", "vllm==0.8.5.post1"], "total_budget_h": 11.4}
+[   0.0m] $ nvidia-smi --query-gpu=index,name,memory.total,driver_version --format=csv
+[   0.0m] $ nvidia-smi -L | wc -l
+[   0.0m] $ pip install -q uv
+[   0.1m] $ uv venv -q -p 3.11 /kaggle/tmp/venv || uv venv -q /kaggle/tmp/venv
+[   0.1m] $ VIRTUAL_ENV=/kaggle/tmp/venv uv pip install -q 'vllm' 'huggingface_hub[hf_transfer]' numpy sympy==1.13.1 latex2sympy2==1.9.1 regex tqdm pyyaml
+[   0.2m] candidate failed: vllm RuntimeError("command failed (1): VIRTUAL_ENV=/kaggle/tmp/venv uv pip install -q 'vllm' 'huggingface_hub[hf_transfer]' numpy sympy==1.13.1 latex2sympy2==1.9.1 regex tqdm pyyaml\n")
+[   0.2m] $ uv venv -q -p 3.11 /kaggle/tmp/venv || uv venv -q /kaggle/tmp/venv
+[   0.2m] $ VIRTUAL_ENV=/kaggle/tmp/venv uv pip install -q 'vllm==0.10.1.1' 'huggingface_hub[hf_transfer]' numpy sympy==1.13.1 latex2sympy2==1.9.1 regex tqdm pyyaml
+[   0.2m] candidate failed: vllm==0.10.1.1 RuntimeError("command failed (1): VIRTUAL_ENV=/kaggle/tmp/venv uv pip install -q 'vllm==0.10.1.1' 'huggingface_hub[hf_transfer]' numpy sympy==1.13.1 latex2sympy2==1.9.1 regex tqdm pyyaml\n")
+[   0.2m] $ uv venv -q -p 3.11 /kaggle/tmp/venv || uv venv -q /kaggle/tmp/venv
+[   0.2m] $ VIRTUAL_ENV=/kaggle/tmp/venv uv pip install -q 'vllm==0.8.5.post1' 'huggingface_hub[hf_transfer]' numpy sympy==1.13.1 latex2sympy2==1.9.1 regex tqdm pyyaml
+[   0.3m] candidate failed: vllm==0.8.5.post1 RuntimeError("command failed (1): VIRTUAL_ENV=/kaggle/tmp/venv uv pip install -q 'vllm==0.8.5.post1' 'huggingface_hub[hf_transfer]' numpy sympy==1.13.1 latex2sympy2==1.9.1 regex tqdm pyyaml\n")

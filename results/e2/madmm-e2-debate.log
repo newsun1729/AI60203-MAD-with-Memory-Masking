@@ -1,0 +1,215 @@
+[{"stream_name":"stdout","time":1.347443469,"data":"[   0.0m] code dir: /kaggle/input/datasets/sachetv/madmm-code | config: {\"model\": \"Qwen/Qwen2.5-7B-Instruct-AWQ\", \"vllm_candidates\": [\"vllm==0.33.0\", \"vllm\"], \"total_budget_h\": 11.4}\n"}
+,{"stream_name":"stdout","time":2.6113886170000002,"data":"[   0.0m] $ nvidia-smi --query-gpu=index,name,memory.total,driver_version --format=csv\n"}
+,{"stream_name":"stdout","time":2.6428007879999997,"data":"index, name, memory.total [MiB], driver_version\n"}
+,{"stream_name":"stdout","time":2.642826121,"data":"0, Tesla T4, 15360 MiB, 580.178.04\n"}
+,{"stream_name":"stdout","time":2.642897596,"data":"1, Tesla T4, 15360 MiB, 580.178.04\n"}
+,{"stream_name":"stdout","time":2.649009891,"data":"[   0.0m] $ nvidia-smi -L | wc -l\n"}
+,{"stream_name":"stdout","time":2.958319176,"data":"[   0.0m] $ pip install -q uv\n"}
+,{"stream_name":"stdout","time":8.964066495,"data":"[   0.1m] $ uv venv -q --python-preference only-managed -p 3.12 /kaggle/tmp/venv\n"}
+,{"stream_name":"stdout","time":10.294459271000001,"data":"[   0.2m] $ uv pip install -q --python /kaggle/tmp/venv/bin/python 'vllm==0.33.0' huggingface_hub numpy\n"}
+,{"stream_name":"stdout","time":73.227340754,"data":"[   1.2m] $ /kaggle/tmp/venv/bin/python -c 'import vllm, huggingface_hub; print(vllm.__version__)'\n"}
+,{"stream_name":"stdout","time":87.690552321,"data":"0.33.0\n"}
+,{"stream_name":"stdout","time":88.504289634,"data":"[   1.5m] $ /kaggle/tmp/venv/bin/python -c \"from huggingface_hub import snapshot_download as s; s('Qwen/Qwen2.5-7B-Instruct-AWQ', local_dir='/kaggle/tmp/models/Qwen__Qwen2.5-7B-Instruct-AWQ')\"\n"}
+,{"stream_name":"stderr","time":89.41600796,"data":"\rFetching 12 files:   0%|          | 0/12 [00:00\u003c?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":114.673441024,"data":"\rFetching 12 files:   8%|▊         | 1/12 [00:00\u003c00:01,  6.75it/s]\rFetching 12 files:  75%|███████▌  | 9/12 [00:00\u003c00:00, 33.07it/s]\rFetching 12 files:  92%|█████████▏| 11/12 [00:20\u003c00:00, 33.07it/s]\rFetching 12 files: 100%|██████████| 12/12 [00:25\u003c00:00,  2.78s/it]\rFetching 12 files: 100%|██████████| 12/12 [00:25\u003c00:00,  2.11s/it]\n"}
+,{"stream_name":"stdout","time":114.73699248,"data":"[   1.9m] $ cd /kaggle/tmp/code \u0026\u0026 /kaggle/tmp/venv/bin/python -c \"import vllm,torch;print('vllm',vllm.__version__,'torch',torch.__version__,torch.cuda.get_device_capability())\"\n"}
+,{"stream_name":"stdout","time":127.692059772,"data":"[   2.1m] vllm 0.33.0 torch 2.14.0+cu130 (7, 5)\n"}
+,{"stream_name":"stdout","time":127.692316444,"data":"[   2.1m] $ cd /kaggle/tmp/code \u0026\u0026 CUDA_VISIBLE_DEVICES=0 /kaggle/tmp/venv/bin/python -m madmm.engine --jobs /kaggle/tmp/smoke.jsonl --out /kaggle/tmp/smoke_out.jsonl --model /kaggle/tmp/models/Qwen__Qwen2.5-7B-Instruct-AWQ --max_model_len 4096 --max_num_seqs 4\n"}
+,{"stream_name":"stdout","time":238.748305331,"data":"[   4.0m] CUDA graphs (FULL):  67%|██████▋   | 2/3 [00:00\u003c00:00, 15.64it/s]\n"}
+,{"stream_name":"stdout","time":238.748375056,"data":"Capturing CUDA graphs (FULL): 100%|██████████| 3/3 [00:00\u003c00:00, 15.46it/s]\n"}
+,{"stream_name":"stdout","time":238.748381573,"data":"(EngineCore pid=222) INFO 11-16 08:45:47 [model_runner.py:1163] Graph capturing finished in 2 secs, took 0.01 GiB\n"}
+,{"stream_name":"stdout","time":238.748386276,"data":"(EngineCore pid=222) INFO 11-16 08:45:47 [gpu_worker.py:1003] CUDA graph pool memory: 0.01 GiB (actual), 0.03 GiB (estimated), difference: 0.02 GiB (300.0%).\n"}
+,{"stream_name":"stdout","time":238.748393654,"data":"(EngineCore pid=222) INFO 11-16 08:45:47 [gpu_worker.py:1066] Free memory on device (14.41/14.56 GiB) on startup. Desired GPU memory utilization is (0.9, 13.11 GiB). Actual usage is 5.39 GiB for consumed memory (weights + non-torch), 1.15 GiB for peak activation, and 0.01 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=6890116301` (6.42 GiB) to fit into requested memory, or `--kv-cache-memory=8293419008` (7.72 GiB) to fully utilize gpu memory. Current kv cache memory in use is 6.57 GiB.\n"}
+,{"stream_name":"stdout","time":238.748418837,"data":"(EngineCore pid=222) INFO 11-16 08:45:49 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.\n"}
+,{"stream_name":"stdout","time":238.748421815,"data":"(EngineCore pid=222) INFO 11-16 08:45:50 [core.py:405] init engine (profile, create kv cache, warmup model) took 57.57 s (compilation: 23.84 s)\n"}
+,{"stream_name":"stdout","time":238.748424317,"data":"(EngineCore pid=222) INFO 11-16 08:45:50 [kernel.py:480] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])\n"}
+,{"stream_name":"stdout","time":238.748426879,"data":"(MainProcess pid=172) INFO 11-16 08:45:50 [hf.py:736] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.\n"}
+,{"stream_name":"stdout","time":238.748429342,"data":"(EngineCore pid=222) WARNING 11-16 08:45:51 [jit_monitor.py:140] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.\n"}
+,{"stream_name":"stdout","time":238.748431944,"data":"[shard 0] 1/1 req | out 4 tok | 3.0 out-tok/s | in 39 | 0.0 min\n"}
+,{"stream_name":"stdout","time":238.748435436,"data":"(MainProcess pid=172) INFO 11-16 08:45:51 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore\n"}
+,{"stream_name":"stdout","time":238.7484379,"data":"(EngineCore pid=222) INFO 11-16 08:45:51 [core.py:1525] [shutdown] EngineCore: trigger received signal=SIGTERM\n"}
+,{"stream_name":"stdout","time":238.748440623,"data":"(EngineCore pid=222) INFO 11-16 08:45:51 [core.py:1712] [shutdown] EngineCore: start mode=abort timeout=0s\n"}
+,{"stream_name":"stdout","time":238.748457431,"data":"(EngineCore pid=222) INFO 11-16 08:45:51 [core.py:1743] [shutdown] EngineCore: request processing complete; starting resource teardown\n"}
+,{"stream_name":"stdout","time":238.748462008,"data":"(EngineCore pid=222) INFO 11-16 08:45:51 [core.py:1573] [shutdown] EngineCore: exiting busy loop\n"}
+,{"stream_name":"stdout","time":238.748466025,"data":"\n"}
+,{"stream_name":"stdout","time":238.748582176,"data":"[   4.0m] smoke ok: ['5', '5']\n"}
+,{"stream_name":"stdout","time":238.748589595,"data":"[   4.0m] $ uv pip freeze --python /kaggle/tmp/venv/bin/python | grep -iE '^(vllm|torch|transformers|xformers|triton)=='\n"}
+,{"stream_name":"stdout","time":238.76928051,"data":"[   4.0m] using vllm==0.33.0 \n"}
+,{"stream_name":"stdout","time":238.769303066,"data":"Using Python 3.12.16 environment at: /kaggle/tmp/venv\n"}
+,{"stream_name":"stdout","time":238.769307348,"data":"torch==2.14.0\n"}
+,{"stream_name":"stdout","time":238.769310723,"data":"transformers==5.20.2\n"}
+,{"stream_name":"stdout","time":238.769313996,"data":"triton==3.8.0\n"}
+,{"stream_name":"stdout","time":238.769317223,"data":"vllm==0.33.0\n"}
+,{"stream_name":"stdout","time":238.769320355,"data":"\n"}
+,{"stream_name":"stdout","time":238.769644156,"data":"[   4.0m] launch e2_stage1 gpu 0 --max_num_seqs 64 --max_model_len 20480 --chunk 96\n"}
+,{"stream_name":"stdout","time":258.77030601,"data":"[   4.3m] launch e2_stage1 gpu 1 --max_num_seqs 64 --max_model_len 20480 --chunk 96\n"}
+,{"stream_name":"stdout","time":17564.535289603,"data":"[ 292.7m] task e2_stage1 worker 0 exit 0\n"}
+,{"stream_name":"stdout","time":17564.535336946,"data":"d 0] 6240/7168 req | out 3372857 tok | 214.5 out-tok/s | in 4545781 | 262.0 min\n"}
+,{"stream_name":"stdout","time":17564.535341235,"data":"[shard 0] 6336/7168 req | out 3375791 tok | 213.6 out-tok/s | in 4620383 | 263.4 min\n"}
+,{"stream_name":"stdout","time":17564.535344426,"data":"[shard 0] 6432/7168 req | out 3378902 tok | 212.9 out-tok/s | in 4684515 | 264.5 min\n"}
+,{"stream_name":"stdout","time":17564.535347482,"data":"[shard 0] 6528/7168 req | out 3382607 tok | 212.1 out-tok/s | in 4752812 | 265.8 min\n"}
+,{"stream_name":"stdout","time":17564.53535036,"data":"[shard 0] 6624/7168 req | out 3385646 tok | 211.3 out-tok/s | in 4827171 | 267.1 min\n"}
+,{"stream_name":"stdout","time":17564.535353195,"data":"[shard 0] 6720/7168 req | out 3389465 tok | 210.6 out-tok/s | in 4891773 | 268.2 min\n"}
+,{"stream_name":"stdout","time":17564.535356163,"data":"[shard 0] 6816/7168 req | out 3393540 tok | 209.9 out-tok/s | in 4963485 | 269.4 min\n"}
+,{"stream_name":"stdout","time":17564.535359159,"data":"[shard 0] 6912/7168 req | out 3397438 tok | 209.2 out-tok/s | in 5029351 | 270.6 min\n"}
+,{"stream_name":"stdout","time":17564.535362121,"data":"[shard 0] 7008/7168 req | out 3399077 tok | 208.8 out-tok/s | in 5085665 | 271.4 min\n"}
+,{"stream_name":"stdout","time":17564.535365058,"data":"[shard 0] 7104/7168 req | out 3402144 tok | 208.0 out-tok/s | in 5160251 | 272.7 min\n"}
+,{"stream_name":"stdout","time":17564.535368016,"data":"[shard 0] 7168/7168 req | out 3405882 tok | 207.1 out-tok/s | in 5230950 | 274.2 min\n"}
+,{"stream_name":"stdout","time":17564.535370888,"data":"(MainProcess pid=350) INFO 11-16 13:21:35 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore\n"}
+,{"stream_name":"stdout","time":17564.535373802,"data":"(EngineCore pid=385) INFO 11-16 13:21:35 [core.py:1525] [shutdown] EngineCore: trigger received signal=SIGTERM\n"}
+,{"stream_name":"stdout","time":17564.53537702,"data":"(EngineCore pid=385) INFO 11-16 13:21:35 [core.py:1712] [shutdown] EngineCore: start mode=abort timeout=0s\n"}
+,{"stream_name":"stdout","time":17564.535380428,"data":"(EngineCore pid=385) INFO 11-16 13:21:35 [core.py:1743] [shutdown] EngineCore: request processing complete; starting resource teardown\n"}
+,{"stream_name":"stdout","time":17564.535383403,"data":"(EngineCore pid=385) INFO 11-16 13:21:35 [core.py:1573] [shutdown] EngineCore: exiting busy loop\n"}
+,{"stream_name":"stdout","time":17564.535386281,"data":"\n"}
+,{"stream_name":"stdout","time":17564.536018464,"data":"[ 292.7m] task e2_stage1 worker 1 exit 0\n"}
+,{"stream_name":"stdout","time":17564.53602815,"data":"d 1] 6240/7167 req | out 3403323 tok | 207.4 out-tok/s | in 4560847 | 273.5 min\n"}
+,{"stream_name":"stdout","time":17564.53603314,"data":"[shard 1] 6336/7167 req | out 3407855 tok | 206.5 out-tok/s | in 4632365 | 275.1 min\n"}
+,{"stream_name":"stdout","time":17564.53603789,"data":"[shard 1] 6432/7167 req | out 3410828 tok | 205.9 out-tok/s | in 4696833 | 276.1 min\n"}
+,{"stream_name":"stdout","time":17564.536042263,"data":"[shard 1] 6528/7167 req | out 3414934 tok | 205.1 out-tok/s | in 4768558 | 277.5 min\n"}
+,{"stream_name":"stdout","time":17564.536046485,"data":"[shard 1] 6624/7167 req | out 3418393 tok | 204.4 out-tok/s | in 4842947 | 278.8 min\n"}
+,{"stream_name":"stdout","time":17564.53605097,"data":"[shard 1] 6720/7167 req | out 3421281 tok | 203.6 out-tok/s | in 4913005 | 280.0 min\n"}
+,{"stream_name":"stdout","time":17564.536055304,"data":"[shard 1] 6816/7167 req | out 3425145 tok | 202.9 out-tok/s | in 4986677 | 281.3 min\n"}
+,{"stream_name":"stdout","time":17564.536060021,"data":"[shard 1] 6912/7167 req | out 3429332 tok | 202.3 out-tok/s | in 5055963 | 282.6 min\n"}
+,{"stream_name":"stdout","time":17564.536078469,"data":"[shard 1] 7008/7167 req | out 3431645 tok | 201.8 out-tok/s | in 5112393 | 283.4 min\n"}
+,{"stream_name":"stdout","time":17564.536082386,"data":"[shard 1] 7104/7167 req | out 3438887 tok | 201.0 out-tok/s | in 5190865 | 285.2 min\n"}
+,{"stream_name":"stdout","time":17564.536085813,"data":"[shard 1] 7167/7167 req | out 3441611 tok | 199.9 out-tok/s | in 5269422 | 287.0 min\n"}
+,{"stream_name":"stdout","time":17564.536089201,"data":"(MainProcess pid=436) INFO 11-16 13:34:37 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore\n"}
+,{"stream_name":"stdout","time":17564.536092689,"data":"(EngineCore pid=471) INFO 11-16 13:34:37 [core.py:1525] [shutdown] EngineCore: trigger received signal=SIGTERM\n"}
+,{"stream_name":"stdout","time":17564.536096126,"data":"(EngineCore pid=471) INFO 11-16 13:34:37 [core.py:1712] [shutdown] EngineCore: start mode=abort timeout=0s\n"}
+,{"stream_name":"stdout","time":17564.536099779,"data":"(EngineCore pid=471) INFO 11-16 13:34:37 [core.py:1743] [shutdown] EngineCore: request processing complete; starting resource teardown\n"}
+,{"stream_name":"stdout","time":17564.536107474,"data":"(EngineCore pid=471) INFO 11-16 13:34:37 [core.py:1573] [shutdown] EngineCore: exiting busy loop\n"}
+,{"stream_name":"stdout","time":17564.536109917,"data":"\n"}
+,{"stream_name":"stdout","time":17564.536270265,"data":"[ 292.7m] $ cd /kaggle/tmp/code \u0026\u0026 /kaggle/tmp/venv/bin/python -m madmm.build_round2 stage2m jobs/mems.jsonl '/kaggle/working/out/e2_stage1/*.jsonl' jobs/m2s.jsonl\n"}
+,{"stream_name":"stdout","time":17565.663722528,"data":"jobs/m2s.jsonl 2867\n"}
+,{"stream_name":"stdout","time":17565.74191073,"data":"[ 292.7m] launch m2s gpu 0 --max_num_seqs 64 --max_model_len 20480 --chunk 96\n"}
+,{"stream_name":"stdout","time":17585.742640088,"data":"[ 293.1m] launch m2s gpu 1 --max_num_seqs 64 --max_model_len 20480 --chunk 96\n"}
+,{"stream_name":"stdout","time":25587.428296474,"data":"[ 426.4m] task m2s worker 0 exit 0\n"}
+,{"stream_name":"stdout","time":25587.428356059,"data":"n 341649 | 22.9 min\n"}
+,{"stream_name":"stdout","time":25587.4283612,"data":"[shard 0] 480/1434 req | out 463340 tok | 216.4 out-tok/s | in 490376 | 35.7 min\n"}
+,{"stream_name":"stdout","time":25587.428365079,"data":"[shard 0] 576/1434 req | out 607052 tok | 209.0 out-tok/s | in 627696 | 48.4 min\n"}
+,{"stream_name":"stdout","time":25587.428368662,"data":"[shard 0] 672/1434 req | out 729458 tok | 210.8 out-tok/s | in 748742 | 57.7 min\n"}
+,{"stream_name":"stdout","time":25587.428372145,"data":"[shard 0] 768/1434 req | out 854318 tok | 206.5 out-tok/s | in 872233 | 68.9 min\n"}
+,{"stream_name":"stdout","time":25587.428375544,"data":"[shard 0] 864/1434 req | out 921418 tok | 211.9 out-tok/s | in 941647 | 72.5 min\n"}
+,{"stream_name":"stdout","time":25587.428378902,"data":"[shard 0] 960/1434 req | out 987725 tok | 215.9 out-tok/s | in 1013575 | 76.2 min\n"}
+,{"stream_name":"stdout","time":25587.428382342,"data":"[shard 0] 1056/1434 req | out 1066119 tok | 219.0 out-tok/s | in 1095337 | 81.1 min\n"}
+,{"stream_name":"stdout","time":25587.428385719,"data":"[shard 0] 1152/1434 req | out 1218837 tok | 211.2 out-tok/s | in 1258038 | 96.2 min\n"}
+,{"stream_name":"stdout","time":25587.42838907,"data":"[shard 0] 1248/1434 req | out 1353551 tok | 210.3 out-tok/s | in 1389936 | 107.3 min\n"}
+,{"stream_name":"stdout","time":25587.428392501,"data":"[shard 0] 1344/1434 req | out 1476092 tok | 212.0 out-tok/s | in 1507777 | 116.0 min\n"}
+,{"stream_name":"stdout","time":25587.428412793,"data":"[shard 0] 1434/1434 req | out 1614933 tok | 210.2 out-tok/s | in 1641036 | 128.1 min\n"}
+,{"stream_name":"stdout","time":25587.428418571,"data":"(MainProcess pid=652) INFO 11-16 15:43:30 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore\n"}
+,{"stream_name":"stdout","time":25587.428446736,"data":"(EngineCore pid=687) INFO 11-16 15:43:30 [core.py:1525] [shutdown] EngineCore: trigger received signal=SIGTERM\n"}
+,{"stream_name":"stdout","time":25587.428451897,"data":"(EngineCore pid=687) INFO 11-16 15:43:30 [core.py:1712] [shutdown] EngineCore: start mode=abort timeout=0s\n"}
+,{"stream_name":"stdout","time":25587.428456567,"data":"(EngineCore pid=687) INFO 11-16 15:43:30 [core.py:1743] [shutdown] EngineCore: request processing complete; starting resource teardown\n"}
+,{"stream_name":"stdout","time":25587.428461444,"data":"(EngineCore pid=687) INFO 11-16 15:43:30 [core.py:1573] [shutdown] EngineCore: exiting busy loop\n"}
+,{"stream_name":"stdout","time":25587.428465525,"data":"\n"}
+,{"stream_name":"stdout","time":25587.428483203,"data":"[ 426.4m] task m2s worker 1 exit 0\n"}
+,{"stream_name":"stdout","time":25587.428487839,"data":"in 332077 | 21.7 min\n"}
+,{"stream_name":"stdout","time":25587.428492366,"data":"[shard 1] 480/1433 req | out 461234 tok | 218.2 out-tok/s | in 478743 | 35.2 min\n"}
+,{"stream_name":"stdout","time":25587.428496819,"data":"[shard 1] 576/1433 req | out 603032 tok | 212.7 out-tok/s | in 613751 | 47.3 min\n"}
+,{"stream_name":"stdout","time":25587.428500873,"data":"[shard 1] 672/1433 req | out 728813 tok | 213.5 out-tok/s | in 730804 | 56.9 min\n"}
+,{"stream_name":"stdout","time":25587.428504895,"data":"[shard 1] 768/1433 req | out 848519 tok | 208.2 out-tok/s | in 849121 | 67.9 min\n"}
+,{"stream_name":"stdout","time":25587.428508871,"data":"[shard 1] 864/1433 req | out 916918 tok | 212.8 out-tok/s | in 923781 | 71.8 min\n"}
+,{"stream_name":"stdout","time":25587.428512879,"data":"[shard 1] 960/1433 req | out 987592 tok | 216.9 out-tok/s | in 996904 | 75.9 min\n"}
+,{"stream_name":"stdout","time":25587.428516847,"data":"[shard 1] 1056/1433 req | out 1066589 tok | 218.9 out-tok/s | in 1080792 | 81.2 min\n"}
+,{"stream_name":"stdout","time":25587.428521207,"data":"[shard 1] 1152/1433 req | out 1217202 tok | 211.5 out-tok/s | in 1243416 | 95.9 min\n"}
+,{"stream_name":"stdout","time":25587.428525259,"data":"[shard 1] 1248/1433 req | out 1348139 tok | 210.6 out-tok/s | in 1378896 | 106.7 min\n"}
+,{"stream_name":"stdout","time":25587.428529331,"data":"[shard 1] 1344/1433 req | out 1483625 tok | 208.5 out-tok/s | in 1511748 | 118.6 min\n"}
+,{"stream_name":"stdout","time":25587.428533332,"data":"[shard 1] 1433/1433 req | out 1627920 tok | 204.7 out-tok/s | in 1648129 | 132.6 min\n"}
+,{"stream_name":"stdout","time":25587.428537454,"data":"(MainProcess pid=738) INFO 11-16 15:48:20 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore\n"}
+,{"stream_name":"stdout","time":25587.428543545,"data":"(EngineCore pid=788) INFO 11-16 15:48:20 [core.py:1525] [shutdown] EngineCore: trigger received signal=SIGTERM\n"}
+,{"stream_name":"stdout","time":25587.428552143,"data":"(EngineCore pid=788) INFO 11-16 15:48:20 [core.py:1712] [shutdown] EngineCore: start mode=abort timeout=0s\n"}
+,{"stream_name":"stdout","time":25587.428555119,"data":"(EngineCore pid=788) INFO 11-16 15:48:20 [core.py:1743] [shutdown] EngineCore: request processing complete; starting resource teardown\n"}
+,{"stream_name":"stdout","time":25587.428572839,"data":"(EngineCore pid=788) INFO 11-16 15:48:20 [core.py:1573] [shutdown] EngineCore: exiting busy loop\n"}
+,{"stream_name":"stdout","time":25587.428577563,"data":"\n"}
+,{"stream_name":"stdout","time":25587.428816423,"data":"[ 426.4m] launch e3e4 gpu 0 --max_num_seqs 64 --max_model_len 20480 --chunk 96\n"}
+,{"stream_name":"stdout","time":25607.429856088,"data":"[ 426.8m] launch e3e4 gpu 1 --max_num_seqs 64 --max_model_len 20480 --chunk 96\n"}
+,{"stream_name":"stdout","time":32201.372709672,"data":"[ 536.7m] task e3e4 worker 0 exit 0\n"}
+,{"stream_name":"stdout","time":32201.372756575,"data":"| 54.0 min\n"}
+,{"stream_name":"stdout","time":32201.372760827,"data":"[shard 0] 1056/1988 req | out 740684 tok | 220.9 out-tok/s | in 952518 | 55.9 min\n"}
+,{"stream_name":"stdout","time":32201.372764184,"data":"[shard 0] 1152/1988 req | out 785657 tok | 226.2 out-tok/s | in 993788 | 57.9 min\n"}
+,{"stream_name":"stdout","time":32201.37276719,"data":"[shard 0] 1248/1988 req | out 845335 tok | 230.8 out-tok/s | in 1044516 | 61.0 min\n"}
+,{"stream_name":"stdout","time":32201.372770053,"data":"[shard 0] 1344/1988 req | out 956067 tok | 231.6 out-tok/s | in 1139991 | 68.8 min\n"}
+,{"stream_name":"stdout","time":32201.372772999,"data":"[shard 0] 1440/1988 req | out 1043207 tok | 234.4 out-tok/s | in 1224822 | 74.2 min\n"}
+,{"stream_name":"stdout","time":32201.372776106,"data":"[shard 0] 1536/1988 req | out 1118789 tok | 238.1 out-tok/s | in 1296190 | 78.3 min\n"}
+,{"stream_name":"stdout","time":32201.372779043,"data":"[shard 0] 1632/1988 req | out 1186252 tok | 243.3 out-tok/s | in 1350166 | 81.3 min\n"}
+,{"stream_name":"stdout","time":32201.372781828,"data":"[shard 0] 1728/1988 req | out 1250934 tok | 248.3 out-tok/s | in 1400437 | 84.0 min\n"}
+,{"stream_name":"stdout","time":32201.37278459,"data":"[shard 0] 1824/1988 req | out 1360863 tok | 251.1 out-tok/s | in 1478423 | 90.3 min\n"}
+,{"stream_name":"stdout","time":32201.372787439,"data":"[shard 0] 1920/1988 req | out 1500142 tok | 251.7 out-tok/s | in 1571337 | 99.3 min\n"}
+,{"stream_name":"stdout","time":32201.372790212,"data":"[shard 0] 1988/1988 req | out 1583009 tok | 254.0 out-tok/s | in 1626436 | 103.9 min\n"}
+,{"stream_name":"stdout","time":32201.37279304,"data":"(MainProcess pid=879) INFO 11-16 17:33:01 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore\n"}
+,{"stream_name":"stdout","time":32201.372795976,"data":"(EngineCore pid=914) INFO 11-16 17:33:01 [core.py:1525] [shutdown] EngineCore: trigger received signal=SIGTERM\n"}
+,{"stream_name":"stdout","time":32201.372798842,"data":"(EngineCore pid=914) INFO 11-16 17:33:01 [core.py:1712] [shutdown] EngineCore: start mode=abort timeout=0s\n"}
+,{"stream_name":"stdout","time":32201.372801716,"data":"(EngineCore pid=914) INFO 11-16 17:33:01 [core.py:1743] [shutdown] EngineCore: request processing complete; starting resource teardown\n"}
+,{"stream_name":"stdout","time":32201.37280462,"data":"(EngineCore pid=914) INFO 11-16 17:33:01 [core.py:1573] [shutdown] EngineCore: exiting busy loop\n"}
+,{"stream_name":"stdout","time":32201.372807573,"data":"\n"}
+,{"stream_name":"stdout","time":32201.37294904,"data":"[ 536.7m] task e3e4 worker 1 exit 0\n"}
+,{"stream_name":"stdout","time":32201.372962087,"data":"1 min\n"}
+,{"stream_name":"stdout","time":32201.372967069,"data":"[shard 1] 1056/1988 req | out 735092 tok | 214.5 out-tok/s | in 953362 | 57.1 min\n"}
+,{"stream_name":"stdout","time":32201.372971844,"data":"[shard 1] 1152/1988 req | out 785449 tok | 220.6 out-tok/s | in 995678 | 59.3 min\n"}
+,{"stream_name":"stdout","time":32201.372976153,"data":"[shard 1] 1248/1988 req | out 845477 tok | 226.4 out-tok/s | in 1046259 | 62.2 min\n"}
+,{"stream_name":"stdout","time":32201.372980711,"data":"[shard 1] 1344/1988 req | out 958720 tok | 227.1 out-tok/s | in 1144798 | 70.4 min\n"}
+,{"stream_name":"stdout","time":32201.372984845,"data":"[shard 1] 1440/1988 req | out 1050031 tok | 227.1 out-tok/s | in 1234950 | 77.1 min\n"}
+,{"stream_name":"stdout","time":32201.372989712,"data":"[shard 1] 1536/1988 req | out 1125354 tok | 231.2 out-tok/s | in 1302457 | 81.1 min\n"}
+,{"stream_name":"stdout","time":32201.372994852,"data":"[shard 1] 1632/1988 req | out 1195027 tok | 236.5 out-tok/s | in 1355022 | 84.2 min\n"}
+,{"stream_name":"stdout","time":32201.373009689,"data":"[shard 1] 1728/1988 req | out 1263991 tok | 241.4 out-tok/s | in 1408174 | 87.3 min\n"}
+,{"stream_name":"stdout","time":32201.373013411,"data":"[shard 1] 1824/1988 req | out 1381079 tok | 245.1 out-tok/s | in 1485040 | 93.9 min\n"}
+,{"stream_name":"stdout","time":32201.373016847,"data":"[shard 1] 1920/1988 req | out 1531058 tok | 245.0 out-tok/s | in 1590554 | 104.2 min\n"}
+,{"stream_name":"stdout","time":32201.373020258,"data":"[shard 1] 1988/1988 req | out 1615079 tok | 246.7 out-tok/s | in 1648393 | 109.1 min\n"}
+,{"stream_name":"stdout","time":32201.373023722,"data":"(MainProcess pid=965) INFO 11-16 17:38:34 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore\n"}
+,{"stream_name":"stdout","time":32201.373028931,"data":"(EngineCore pid=1013) INFO 11-16 17:38:34 [core.py:1525] [shutdown] EngineCore: trigger received signal=SIGTERM\n"}
+,{"stream_name":"stdout","time":32201.373036059,"data":"(EngineCore pid=1013) INFO 11-16 17:38:34 [core.py:1712] [shutdown] EngineCore: start mode=abort timeout=0s\n"}
+,{"stream_name":"stdout","time":32201.373038471,"data":"(EngineCore pid=1013) INFO 11-16 17:38:34 [core.py:1743] [shutdown] EngineCore: request processing complete; starting resource teardown\n"}
+,{"stream_name":"stdout","time":32201.373040837,"data":"(EngineCore pid=1013) INFO 11-16 17:38:34 [core.py:1573] [shutdown] EngineCore: exiting busy loop\n"}
+,{"stream_name":"stdout","time":32201.373043163,"data":"\n"}
+,{"stream_name":"stdout","time":32201.373793363,"data":"[ 536.7m] launch ptrue gpu 0 --max_num_seqs 128 --max_model_len 12288 --chunk 512\n"}
+,{"stream_name":"stdout","time":32221.374696009,"data":"[ 537.0m] launch ptrue gpu 1 --max_num_seqs 128 --max_model_len 12288 --chunk 512\n"}
+,{"stream_name":"stdout","time":32321.756052851,"data":"[ 538.7m] task ptrue worker 0 exit 0\n"}
+,{"stream_name":"stdout","time":32321.756102509,"data":" | 0.1 min\n"}
+,{"stream_name":"stdout","time":32321.756108041,"data":"[shard 0] 5632/11468 req | out 0 tok | 0.0 out-tok/s | in 0 | 0.1 min\n"}
+,{"stream_name":"stdout","time":32321.756112168,"data":"[shard 0] 6144/11468 req | out 0 tok | 0.0 out-tok/s | in 0 | 0.1 min\n"}
+,{"stream_name":"stdout","time":32321.756116929,"data":"[shard 0] 6656/11468 req | out 0 tok | 0.0 out-tok/s | in 0 | 0.1 min\n"}
+,{"stream_name":"stdout","time":32321.756124377,"data":"[shard 0] 7168/11468 req | out 0 tok | 0.0 out-tok/s | in 0 | 0.1 min\n"}
+,{"stream_name":"stdout","time":32321.756129298,"data":"[shard 0] 7680/11468 req | out 0 tok | 0.0 out-tok/s | in 0 | 0.1 min\n"}
+,{"stream_name":"stdout","time":32321.756134352,"data":"[shard 0] 8192/11468 req | out 0 tok | 0.0 out-tok/s | in 0 | 0.2 min\n"}
+,{"stream_name":"stdout","time":32321.756138399,"data":"[shard 0] 8704/11468 req | out 0 tok | 0.0 out-tok/s | in 0 | 0.2 min\n"}
+,{"stream_name":"stdout","time":32321.756142805,"data":"[shard 0] 9216/11468 req | out 0 tok | 0.0 out-tok/s | in 0 | 0.2 min\n"}
+,{"stream_name":"stdout","time":32321.75614745,"data":"[shard 0] 9728/11468 req | out 0 tok | 0.0 out-tok/s | in 0 | 0.2 min\n"}
+,{"stream_name":"stdout","time":32321.756151792,"data":"[shard 0] 10240/11468 req | out 0 tok | 0.0 out-tok/s | in 0 | 0.2 min\n"}
+,{"stream_name":"stdout","time":32321.756156207,"data":"[shard 0] 10752/11468 req | out 0 tok | 0.0 out-tok/s | in 0 | 0.2 min\n"}
+,{"stream_name":"stdout","time":32321.756160477,"data":"[shard 0] 11264/11468 req | out 0 tok | 0.0 out-tok/s | in 0 | 0.3 min\n"}
+,{"stream_name":"stdout","time":32321.756164904,"data":"[shard 0] 11468/11468 req | out 0 tok | 0.0 out-tok/s | in 0 | 0.3 min\n"}
+,{"stream_name":"stdout","time":32321.756169587,"data":"(MainProcess pid=1100) INFO 11-16 17:40:34 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore\n"}
+,{"stream_name":"stdout","time":32321.756185947,"data":"(EngineCore pid=1135) INFO 11-16 17:40:34 [core.py:1525] [shutdown] EngineCore: trigger received signal=SIGTERM\n"}
+,{"stream_name":"stdout","time":32321.756206657,"data":"(EngineCore pid=1135) INFO 11-16 17:40:34 [core.py:1712] [shutdown] EngineCore: start mode=abort timeout=0s\n"}
+,{"stream_name":"stdout","time":32321.756213009,"data":"(EngineCore pid=1135) INFO 11-16 17:40:34 [core.py:1743] [shutdown] EngineCore: request processing complete; starting resource teardown\n"}
+,{"stream_name":"stdout","time":32321.756217371,"data":"(EngineCore pid=1135) INFO 11-16 17:40:34 [core.py:1573] [shutdown] EngineCore: exiting busy loop\n"}
+,{"stream_name":"stdout","time":32321.756221319,"data":"\n"}
+,{"stream_name":"stdout","time":32321.756225249,"data":"[ 538.7m] task ptrue worker 1 exit 0\n"}
+,{"stream_name":"stdout","time":32321.756228981,"data":" | 0.1 min\n"}
+,{"stream_name":"stdout","time":32321.756232652,"data":"[shard 1] 5632/11468 req | out 0 tok | 0.0 out-tok/s | in 0 | 0.1 min\n"}
+,{"stream_name":"stdout","time":32321.756236481,"data":"[shard 1] 6144/11468 req | out 0 tok | 0.0 out-tok/s | in 0 | 0.1 min\n"}
+,{"stream_name":"stdout","time":32321.756240269,"data":"[shard 1] 6656/11468 req | out 0 tok | 0.0 out-tok/s | in 0 | 0.1 min\n"}
+,{"stream_name":"stdout","time":32321.756244026,"data":"[shard 1] 7168/11468 req | out 0 tok | 0.0 out-tok/s | in 0 | 0.1 min\n"}
+,{"stream_name":"stdout","time":32321.756247821,"data":"[shard 1] 7680/11468 req | out 0 tok | 0.0 out-tok/s | in 0 | 0.1 min\n"}
+,{"stream_name":"stdout","time":32321.756251555,"data":"[shard 1] 8192/11468 req | out 0 tok | 0.0 out-tok/s | in 0 | 0.2 min\n"}
+,{"stream_name":"stdout","time":32321.756256715,"data":"[shard 1] 8704/11468 req | out 0 tok | 0.0 out-tok/s | in 0 | 0.2 min\n"}
+,{"stream_name":"stdout","time":32321.756260614,"data":"[shard 1] 9216/11468 req | out 0 tok | 0.0 out-tok/s | in 0 | 0.2 min\n"}
+,{"stream_name":"stdout","time":32321.756264417,"data":"[shard 1] 9728/11468 req | out 0 tok | 0.0 out-tok/s | in 0 | 0.2 min\n"}
+,{"stream_name":"stdout","time":32321.756268207,"data":"[shard 1] 10240/11468 req | out 0 tok | 0.0 out-tok/s | in 0 | 0.2 min\n"}
+,{"stream_name":"stdout","time":32321.756271923,"data":"[shard 1] 10752/11468 req | out 0 tok | 0.0 out-tok/s | in 0 | 0.2 min\n"}
+,{"stream_name":"stdout","time":32321.756275644,"data":"[shard 1] 11264/11468 req | out 0 tok | 0.0 out-tok/s | in 0 | 0.2 min\n"}
+,{"stream_name":"stdout","time":32321.756279357,"data":"[shard 1] 11468/11468 req | out 0 tok | 0.0 out-tok/s | in 0 | 0.2 min\n"}
+,{"stream_name":"stdout","time":32321.756283307,"data":"(MainProcess pid=1186) INFO 11-16 17:40:26 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore\n"}
+,{"stream_name":"stdout","time":32321.756287101,"data":"(EngineCore pid=1221) INFO 11-16 17:40:26 [core.py:1525] [shutdown] EngineCore: trigger received signal=SIGTERM\n"}
+,{"stream_name":"stdout","time":32321.756290977,"data":"(EngineCore pid=1221) INFO 11-16 17:40:26 [core.py:1712] [shutdown] EngineCore: start mode=abort timeout=0s\n"}
+,{"stream_name":"stdout","time":32321.756294877,"data":"(EngineCore pid=1221) INFO 11-16 17:40:26 [core.py:1743] [shutdown] EngineCore: request processing complete; starting resource teardown\n"}
+,{"stream_name":"stdout","time":32321.756298962,"data":"(EngineCore pid=1221) INFO 11-16 17:40:26 [core.py:1573] [shutdown] EngineCore: exiting busy loop\n"}
+,{"stream_name":"stdout","time":32321.756302892,"data":"\n"}
+,{"stream_name":"stdout","time":32321.756306459,"data":"[ 538.7m] ALL DONE\n"}
+,{"stream_name":"stderr","time":32324.125307593,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":32324.12560158,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":32324.492376784,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":32324.492397584,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":32325.665642127,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":32326.742868466,"data":"[NbConvertApp] Writing 311443 bytes to __results__.html\n"}
+]

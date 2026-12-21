@@ -1,0 +1,23 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+remote code failed, manual load: AttributeError("'Qwen2RMConfig' object has no attribute 'pad_token_id'")
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:06<35:15,  6.28s/it]Loading weights:  36%|███▋      | 123/338 [00:06<00:08, 25.55it/s]Loading weights:  42%|████▏     | 141/338 [00:08<00:10, 18.88it/s]Loading weights:  45%|████▍     | 151/338 [00:10<00:12, 14.91it/s]Loading weights:  47%|████▋     | 159/338 [00:10<00:10, 16.41it/s]Loading weights:  49%|████▉     | 166/338 [00:11<00:13, 13.14it/s]Loading weights:  51%|█████     | 171/338 [00:12<00:11, 14.18it/s]Loading weights:  52%|█████▏    | 176/338 [00:12<00:11, 14.43it/s]Loading weights:  54%|█████▍    | 183/338 [00:14<00:17,  9.00it/s]Loading weights:  58%|█████▊    | 195/338 [00:14<00:13, 10.29it/s]Loading weights:  59%|█████▊    | 198/338 [00:15<00:16,  8.58it/s]Loading weights:  61%|██████    | 207/338 [00:16<00:14,  9.04it/s]Loading weights:  62%|██████▏   | 209/338 [00:17<00:17,  7.38it/s]Loading weights:  65%|██████▍   | 219/338 [00:18<00:13,  8.60it/s]Loading weights:  65%|██████▌   | 221/338 [00:18<00:13,  8.92it/s]Loading weights:  68%|██████▊   | 231/338 [00:18<00:08, 12.12it/s]Loading weights:  72%|███████▏  | 243/338 [00:19<00:05, 18.44it/s]Loading weights:  73%|███████▎  | 247/338 [00:19<00:05, 17.18it/s]Loading weights:  76%|███████▌  | 257/338 [00:19<00:03, 22.93it/s]Loading weights:  79%|███████▉  | 267/338 [00:20<00:04, 14.72it/s]Loading weights:  83%|████████▎ | 279/338 [00:21<00:04, 14.22it/s]Loading weights:  86%|████████▌ | 291/338 [00:23<00:04,  9.84it/s]Loading weights:  90%|████████▉ | 303/338 [00:24<00:03, 11.21it/s]Loading weights:  90%|█████████ | 305/338 [00:25<00:03,  9.12it/s]Loading weights:  93%|█████████▎| 315/338 [00:25<00:02, 10.02it/s]Loading weights:  94%|█████████▍| 317/338 [00:26<00:02,  7.37it/s]Loading weights:  97%|█████████▋| 327/338 [00:27<00:01,  8.13it/s]Loading weights: 100%|██████████| 338/338 [00:27<00:00, 12.10it/s]
+[transformers] [1mQwen2Model LOAD REPORT[0m from: /kaggle/tmp/models/Qwen__Qwen2.5-Math-PRM-7B
+Key                 | Status     |  | 
+--------------------+------------+--+-
+score.{0, 2}.bias   | UNEXPECTED |  | 
+score.{0, 2}.weight | UNEXPECTED |  | 
+lm_head.weight      | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+1800 to score, 0 already done
+208/1800 in 1.1 min
+413/1800 in 1.9 min
+613/1800 in 2.8 min
+807/1800 in 3.9 min
+1005/1800 in 5.3 min
+1203/1800 in 6.9 min
+1405/1800 in 8.8 min
+1601/1800 in 11.1 min
+1800/1800 in 14.7 min
+done 1800

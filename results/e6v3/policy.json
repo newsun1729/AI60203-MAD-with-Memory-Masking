@@ -1,0 +1,45 @@
+{
+ "policies": {
+  "SoD3-acc": {
+   "maths": {
+    "t_stop": null,
+    "t_sel": 0.7,
+    "t_res": null
+   },
+   "mmlu": {
+    "t_stop": 0.5,
+    "t_sel": null,
+    "t_res": 0.1
+   }
+  }
+ },
+ "grid": {
+  "t_stop": [
+   null,
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.9
+  ],
+  "t_sel": [
+   null,
+   0.6,
+   0.7,
+   0.8,
+   0.9,
+   0.95
+  ],
+  "t_res": [
+   null,
+   0.1,
+   0.2,
+   0.3,
+   0.4
+  ]
+ },
+ "budgets": {
+  "SoD3-acc": 1.0
+ },
+ "combiner": "results/e6v3/combiner.pkl (v2free)"
+}

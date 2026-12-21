@@ -1,0 +1,110 @@
+[{"stream_name":"stdout","time":1.640288765,"data":"[   0.0m] code dir: /kaggle/input/datasets/sachetv/madmm-code | config: {\"model\": \"Qwen/Qwen2.5-7B-Instruct-AWQ\", \"vllm_candidates\": [\"vllm==0.33.0\", \"vllm\"], \"total_budget_h\": 4.0}\n"}
+,{"stream_name":"stdout","time":2.727481065,"data":"[   0.0m] $ nvidia-smi --query-gpu=index,name,memory.total,driver_version --format=csv\n"}
+,{"stream_name":"stdout","time":2.759476127,"data":"index, name, memory.total [MiB], driver_version\n"}
+,{"stream_name":"stdout","time":2.75950244,"data":"0, Tesla T4, 15360 MiB, 580.178.04\n"}
+,{"stream_name":"stdout","time":2.759580187,"data":"1, Tesla T4, 15360 MiB, 580.178.04\n"}
+,{"stream_name":"stdout","time":2.766524369,"data":"[   0.0m] $ nvidia-smi -L | wc -l\n"}
+,{"stream_name":"stdout","time":2.805429876,"data":"[   0.0m] $ pip install -q uv\n"}
+,{"stream_name":"stdout","time":8.911758333,"data":"[   0.1m] $ uv venv -q --python-preference only-managed -p 3.12 /kaggle/tmp/venv\n"}
+,{"stream_name":"stdout","time":10.388748099,"data":"[   0.2m] $ uv pip install -q --python /kaggle/tmp/venv/bin/python 'vllm==0.33.0' huggingface_hub numpy\n"}
+,{"stream_name":"stdout","time":72.691847918,"data":"[   1.2m] $ /kaggle/tmp/venv/bin/python -c 'import vllm, huggingface_hub; print(vllm.__version__)'\n"}
+,{"stream_name":"stdout","time":85.436842423,"data":"0.33.0\n"}
+,{"stream_name":"stdout","time":86.25425467,"data":"[   1.4m] $ /kaggle/tmp/venv/bin/python -c \"from huggingface_hub import snapshot_download as s; s('Qwen/Qwen2.5-7B-Instruct-AWQ', local_dir='/kaggle/tmp/models/Qwen__Qwen2.5-7B-Instruct-AWQ')\"\n"}
+,{"stream_name":"stderr","time":87.115918085,"data":"\rFetching 12 files:   0%|          | 0/12 [00:00\u003c?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":106.331217538,"data":"\rFetching 12 files:   8%|▊         | 1/12 [00:00\u003c00:01,  7.22it/s]\rFetching 12 files:  75%|███████▌  | 9/12 [00:00\u003c00:00, 32.85it/s]\rFetching 12 files: 100%|██████████| 12/12 [00:19\u003c00:00,  1.61s/it]\n"}
+,{"stream_name":"stdout","time":106.393218462,"data":"[   1.8m] $ cd /kaggle/tmp/code \u0026\u0026 /kaggle/tmp/venv/bin/python -c \"import vllm,torch;print('vllm',vllm.__version__,'torch',torch.__version__,torch.cuda.get_device_capability())\"\n"}
+,{"stream_name":"stdout","time":124.274620217,"data":"[   2.1m] vllm 0.33.0 torch 2.14.0+cu130 (7, 5)\n"}
+,{"stream_name":"stdout","time":124.274867935,"data":"[   2.1m] $ cd /kaggle/tmp/code \u0026\u0026 CUDA_VISIBLE_DEVICES=0 /kaggle/tmp/venv/bin/python -m madmm.engine --jobs /kaggle/tmp/smoke.jsonl --out /kaggle/tmp/smoke_out.jsonl --model /kaggle/tmp/models/Qwen__Qwen2.5-7B-Instruct-AWQ --max_model_len 4096 --max_num_seqs 4\n"}
+,{"stream_name":"stdout","time":238.139006764,"data":"[   3.9m] CUDA graphs (FULL):  67%|██████▋   | 2/3 [00:00\u003c00:00, 15.08it/s]\n"}
+,{"stream_name":"stdout","time":238.139059736,"data":"Capturing CUDA graphs (FULL): 100%|██████████| 3/3 [00:00\u003c00:00, 15.03it/s]\n"}
+,{"stream_name":"stdout","time":238.139068991,"data":"(EngineCore pid=225) INFO 11-20 09:07:55 [model_runner.py:1163] Graph capturing finished in 2 secs, took 0.01 GiB\n"}
+,{"stream_name":"stdout","time":238.139072242,"data":"(EngineCore pid=225) INFO 11-20 09:07:55 [gpu_worker.py:1003] CUDA graph pool memory: 0.01 GiB (actual), 0.03 GiB (estimated), difference: 0.02 GiB (300.0%).\n"}
+,{"stream_name":"stdout","time":238.139076288,"data":"(EngineCore pid=225) INFO 11-20 09:07:55 [gpu_worker.py:1066] Free memory on device (14.41/14.56 GiB) on startup. Desired GPU memory utilization is (0.9, 13.11 GiB). Actual usage is 5.39 GiB for consumed memory (weights + non-torch), 1.15 GiB for peak activation, and 0.01 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=6890116301` (6.42 GiB) to fit into requested memory, or `--kv-cache-memory=8293419008` (7.72 GiB) to fully utilize gpu memory. Current kv cache memory in use is 6.57 GiB.\n"}
+,{"stream_name":"stdout","time":238.139094645,"data":"(EngineCore pid=225) INFO 11-20 09:07:57 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.\n"}
+,{"stream_name":"stdout","time":238.139097378,"data":"(EngineCore pid=225) INFO 11-20 09:07:57 [core.py:405] init engine (profile, create kv cache, warmup model) took 57.90 s (compilation: 24.06 s)\n"}
+,{"stream_name":"stdout","time":238.139099965,"data":"(EngineCore pid=225) INFO 11-20 09:07:57 [kernel.py:480] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])\n"}
+,{"stream_name":"stdout","time":238.139102527,"data":"(MainProcess pid=174) INFO 11-20 09:07:58 [hf.py:736] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.\n"}
+,{"stream_name":"stdout","time":238.139105011,"data":"(EngineCore pid=225) WARNING 11-20 09:07:59 [jit_monitor.py:140] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.\n"}
+,{"stream_name":"stdout","time":238.139107576,"data":"[shard 0] 1/1 req | out 4 tok | 2.9 out-tok/s | in 39 | 0.0 min\n"}
+,{"stream_name":"stdout","time":238.139111306,"data":"(MainProcess pid=174) INFO 11-20 09:07:59 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore\n"}
+,{"stream_name":"stdout","time":238.139113736,"data":"(EngineCore pid=225) INFO 11-20 09:07:59 [core.py:1525] [shutdown] EngineCore: trigger received signal=SIGTERM\n"}
+,{"stream_name":"stdout","time":238.139116083,"data":"(EngineCore pid=225) INFO 11-20 09:07:59 [core.py:1712] [shutdown] EngineCore: start mode=abort timeout=0s\n"}
+,{"stream_name":"stdout","time":238.139118463,"data":"(EngineCore pid=225) INFO 11-20 09:07:59 [core.py:1743] [shutdown] EngineCore: request processing complete; starting resource teardown\n"}
+,{"stream_name":"stdout","time":238.139120906,"data":"(EngineCore pid=225) INFO 11-20 09:07:59 [core.py:1573] [shutdown] EngineCore: exiting busy loop\n"}
+,{"stream_name":"stdout","time":238.139123281,"data":"\n"}
+,{"stream_name":"stdout","time":238.139332465,"data":"[   3.9m] smoke ok: ['5', '5']\n"}
+,{"stream_name":"stdout","time":238.13934025,"data":"[   3.9m] $ uv pip freeze --python /kaggle/tmp/venv/bin/python | grep -iE '^(vllm|torch|transformers|xformers|triton)=='\n"}
+,{"stream_name":"stdout","time":238.162317822,"data":"[   3.9m] using vllm==0.33.0 \n"}
+,{"stream_name":"stdout","time":238.162344884,"data":"Using Python 3.12.16 environment at: /kaggle/tmp/venv\n"}
+,{"stream_name":"stdout","time":238.162349329,"data":"torch==2.14.0\n"}
+,{"stream_name":"stdout","time":238.162352826,"data":"transformers==5.20.2\n"}
+,{"stream_name":"stdout","time":238.162372255,"data":"triton==3.8.0\n"}
+,{"stream_name":"stdout","time":238.162377519,"data":"vllm==0.33.0\n"}
+,{"stream_name":"stdout","time":238.16238099,"data":"\n"}
+,{"stream_name":"stdout","time":238.162663487,"data":"[   3.9m] $ /kaggle/tmp/venv/bin/python -c \"from huggingface_hub import snapshot_download as s; s('Qwen/Qwen2.5-Math-PRM-7B', local_dir='/kaggle/tmp/models/Qwen__Qwen2.5-Math-PRM-7B')\"\n"}
+,{"stream_name":"stderr","time":238.613939609,"data":"\rFetching 17 files:   0%|          | 0/17 [00:00\u003c?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":300.52413949,"data":"\rFetching 17 files:  12%|█▏        | 2/17 [00:00\u003c00:01, 14.55it/s]\rFetching 17 files:  53%|█████▎    | 9/17 [00:00\u003c00:00, 41.86it/s]\rFetching 17 files:  76%|███████▋  | 13/17 [00:20\u003c00:00, 41.86it/s]\rFetching 17 files:  82%|████████▏ | 14/17 [01:01\u003c00:16,  5.65s/it]\rFetching 17 files: 100%|██████████| 17/17 [01:01\u003c00:00,  4.09s/it]\rFetching 17 files: 100%|██████████| 17/17 [01:01\u003c00:00,  3.65s/it]\n"}
+,{"stream_name":"stdout","time":300.598794566,"data":"[   5.0m] $ uv pip install -q --python /kaggle/tmp/venv/bin/python accelerate\n"}
+,{"stream_name":"stdout","time":311.624131481,"data":"[   5.2m] $ cd /kaggle/tmp/code \u0026\u0026 /kaggle/tmp/venv/bin/python -m madmm.prm run jobs/prm.jsonl /kaggle/tmp/models/Qwen__Qwen2.5-Math-PRM-7B /kaggle/working/out/prm/prm.jsonl 13790 \u003e /kaggle/working/out/prm/log_0.txt 2\u003e\u00261\n"}
+,{"stream_name":"stdout","time":1193.926959605,"data":"[  19.9m] task prm exit 0\n"}
+,{"stream_name":"stdout","time":1193.927564781,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stdout","time":1193.927578291,"data":"remote code failed, manual load: AttributeError(\"'Qwen2RMConfig' object has no attribute 'pad_token_id'\")\n"}
+,{"stream_name":"stdout","time":1193.927583765,"data":"\n"}
+,{"stream_name":"stdout","time":1193.927588074,"data":"Loading weights:   0%|          | 0/338 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":1193.927593174,"data":"Loading weights:   0%|          | 1/338 [00:06\u003c35:15,  6.28s/it]\n"}
+,{"stream_name":"stdout","time":1193.927597659,"data":"Loading weights:  36%|███▋      | 123/338 [00:06\u003c00:08, 25.55it/s]\n"}
+,{"stream_name":"stdout","time":1193.92760295,"data":"Loading weights:  42%|████▏     | 141/338 [00:08\u003c00:10, 18.88it/s]\n"}
+,{"stream_name":"stdout","time":1193.927609506,"data":"Loading weights:  45%|████▍     | 151/338 [00:10\u003c00:12, 14.91it/s]\n"}
+,{"stream_name":"stdout","time":1193.927617779,"data":"Loading weights:  47%|████▋     | 159/338 [00:10\u003c00:10, 16.41it/s]\n"}
+,{"stream_name":"stdout","time":1193.927620951,"data":"Loading weights:  49%|████▉     | 166/338 [00:11\u003c00:13, 13.14it/s]\n"}
+,{"stream_name":"stdout","time":1193.927624091,"data":"Loading weights:  51%|█████     | 171/338 [00:12\u003c00:11, 14.18it/s]\n"}
+,{"stream_name":"stdout","time":1193.927627158,"data":"Loading weights:  52%|█████▏    | 176/338 [00:12\u003c00:11, 14.43it/s]\n"}
+,{"stream_name":"stdout","time":1193.92763039,"data":"Loading weights:  54%|█████▍    | 183/338 [00:14\u003c00:17,  9.00it/s]\n"}
+,{"stream_name":"stdout","time":1193.927633501,"data":"Loading weights:  58%|█████▊    | 195/338 [00:14\u003c00:13, 10.29it/s]\n"}
+,{"stream_name":"stdout","time":1193.927636696,"data":"Loading weights:  59%|█████▊    | 198/338 [00:15\u003c00:16,  8.58it/s]\n"}
+,{"stream_name":"stdout","time":1193.927639744,"data":"Loading weights:  61%|██████    | 207/338 [00:16\u003c00:14,  9.04it/s]\n"}
+,{"stream_name":"stdout","time":1193.927642779,"data":"Loading weights:  62%|██████▏   | 209/338 [00:17\u003c00:17,  7.38it/s]\n"}
+,{"stream_name":"stdout","time":1193.927645847,"data":"Loading weights:  65%|██████▍   | 219/338 [00:18\u003c00:13,  8.60it/s]\n"}
+,{"stream_name":"stdout","time":1193.927648971,"data":"Loading weights:  65%|██████▌   | 221/338 [00:18\u003c00:13,  8.92it/s]\n"}
+,{"stream_name":"stdout","time":1193.92765249,"data":"Loading weights:  68%|██████▊   | 231/338 [00:18\u003c00:08, 12.12it/s]\n"}
+,{"stream_name":"stdout","time":1193.927665264,"data":"Loading weights:  72%|███████▏  | 243/338 [00:19\u003c00:05, 18.44it/s]\n"}
+,{"stream_name":"stdout","time":1193.927668064,"data":"Loading weights:  73%|███████▎  | 247/338 [00:19\u003c00:05, 17.18it/s]\n"}
+,{"stream_name":"stdout","time":1193.927670558,"data":"Loading weights:  76%|███████▌  | 257/338 [00:19\u003c00:03, 22.93it/s]\n"}
+,{"stream_name":"stdout","time":1193.927673038,"data":"Loading weights:  79%|███████▉  | 267/338 [00:20\u003c00:04, 14.72it/s]\n"}
+,{"stream_name":"stdout","time":1193.927675561,"data":"Loading weights:  83%|████████▎ | 279/338 [00:21\u003c00:04, 14.22it/s]\n"}
+,{"stream_name":"stdout","time":1193.927678125,"data":"Loading weights:  86%|████████▌ | 291/338 [00:23\u003c00:04,  9.84it/s]\n"}
+,{"stream_name":"stdout","time":1193.927683045,"data":"Loading weights:  90%|████████▉ | 303/338 [00:24\u003c00:03, 11.21it/s]\n"}
+,{"stream_name":"stdout","time":1193.92768563,"data":"Loading weights:  90%|█████████ | 305/338 [00:25\u003c00:03,  9.12it/s]\n"}
+,{"stream_name":"stdout","time":1193.927688143,"data":"Loading weights:  93%|█████████▎| 315/338 [00:25\u003c00:02, 10.02it/s]\n"}
+,{"stream_name":"stdout","time":1193.9276907,"data":"Loading weights:  94%|█████████▍| 317/338 [00:26\u003c00:02,  7.37it/s]\n"}
+,{"stream_name":"stdout","time":1193.92769328,"data":"Loading weights:  97%|█████████▋| 327/338 [00:27\u003c00:01,  8.13it/s]\n"}
+,{"stream_name":"stdout","time":1193.92769578,"data":"Loading weights: 100%|██████████| 338/338 [00:27\u003c00:00, 12.10it/s]\n"}
+,{"stream_name":"stdout","time":1193.927698301,"data":"[transformers] \u001b[1mQwen2Model LOAD REPORT\u001b[0m from: /kaggle/tmp/models/Qwen__Qwen2.5-Math-PRM-7B\n"}
+,{"stream_name":"stdout","time":1193.927700943,"data":"Key                 | Status     |  | \n"}
+,{"stream_name":"stdout","time":1193.927703399,"data":"--------------------+------------+--+-\n"}
+,{"stream_name":"stdout","time":1193.927705756,"data":"score.{0, 2}.bias   | UNEXPECTED |  | \n"}
+,{"stream_name":"stdout","time":1193.92770809,"data":"score.{0, 2}.weight | UNEXPECTED |  | \n"}
+,{"stream_name":"stdout","time":1193.92771041,"data":"lm_head.weight      | UNEXPECTED |  | \n"}
+,{"stream_name":"stdout","time":1193.927712833,"data":"\n"}
+,{"stream_name":"stdout","time":1193.927715086,"data":"Notes:\n"}
+,{"stream_name":"stdout","time":1193.927717431,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stdout","time":1193.92772012,"data":"1800 to score, 0 already done\n"}
+,{"stream_name":"stdout","time":1193.927722581,"data":"208/1800 in 1.1 min\n"}
+,{"stream_name":"stdout","time":1193.927724872,"data":"413/1800 in 1.9 min\n"}
+,{"stream_name":"stdout","time":1193.927727168,"data":"613/1800 in 2.8 min\n"}
+,{"stream_name":"stdout","time":1193.927729484,"data":"807/1800 in 3.9 min\n"}
+,{"stream_name":"stdout","time":1193.92773185,"data":"1005/1800 in 5.3 min\n"}
+,{"stream_name":"stdout","time":1193.927734144,"data":"1203/1800 in 6.9 min\n"}
+,{"stream_name":"stdout","time":1193.927736432,"data":"1405/1800 in 8.8 min\n"}
+,{"stream_name":"stdout","time":1193.927738718,"data":"1601/1800 in 11.1 min\n"}
+,{"stream_name":"stdout","time":1193.927741044,"data":"1800/1800 in 14.7 min\n"}
+,{"stream_name":"stdout","time":1193.927743385,"data":"done 1800\n"}
+,{"stream_name":"stdout","time":1193.927748556,"data":"\n"}
+,{"stream_name":"stdout","time":1193.927750988,"data":"[  19.9m] ALL DONE\n"}
+,{"stream_name":"stderr","time":1196.765461659,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1196.765489333,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1197.137468701,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1197.137494885,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1199.3880336,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1200.519003972,"data":"[NbConvertApp] Writing 316733 bytes to __results__.html\n"}
+]

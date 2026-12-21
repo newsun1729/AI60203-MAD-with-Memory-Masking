@@ -1,0 +1,14 @@
+{
+  "id": "sachetv/madmm-e1-pool",
+  "title": "madmm-e1-pool",
+  "code_file": "kernel_main.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": ["sachetv/madmm-code"],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

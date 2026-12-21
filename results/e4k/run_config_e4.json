@@ -1,0 +1,7 @@
+{"model": "Qwen/Qwen2.5-7B-Instruct-AWQ", "vllm_candidates": ["vllm==0.33.0", "vllm"], "total_budget_h": 7.0,
+ "tasks": [
+  {"name": "llama_sod", "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4", "jobs": "jobs/llama_sod.jsonl",
+   "engine_args": {"max_num_seqs": 64, "max_model_len": 20480, "chunk": 96}},
+  {"name": "fullprec", "model": "Qwen/Qwen2.5-7B-Instruct", "jobs": "jobs/fullprec.jsonl", "gpus": ["0,1"], "no_shard": true,
+   "engine_args": {"tp": 2, "max_num_seqs": 64, "max_model_len": 8192, "chunk": 50}}
+ ]}

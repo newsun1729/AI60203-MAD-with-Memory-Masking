@@ -1,0 +1,15 @@
+[   0.0m] code dir: /kaggle/input/datasets/sachetv/madmm-code | config: {"model": "Qwen/Qwen2.5-7B-Instruct-AWQ", "vllm_candidates": ["vllm", "vllm==0.10.1.1", "vllm==0.9.2"], "total_budget_h": 11.4}
+[   0.0m] $ nvidia-smi --query-gpu=index,name,memory.total,driver_version --format=csv
+[   0.0m] $ nvidia-smi -L | wc -l
+[   0.0m] $ pip install -q uv
+[   0.2m] $ uv venv -q --python-preference only-managed -p 3.12 /kaggle/tmp/venv
+[   0.2m] $ VIRTUAL_ENV=/kaggle/tmp/venv uv pip install -q 'vllm' 'huggingface_hub[hf_transfer]' numpy
+[   1.4m] $ HF_HUB_ENABLE_HF_TRANSFER=1 /kaggle/tmp/venv/bin/python -c "from huggingface_hub import snapshot_download as s; s('Qwen/Qwen2.5-7B-Instruct-AWQ', local_dir='/kaggle/tmp/models/Qwen__Qwen2.5-7B-Instruct-AWQ')"
+[   1.4m] candidate failed: vllm RuntimeError('command failed (1): HF_HUB_ENABLE_HF_TRANSFER=1 /kaggle/tmp/venv/bin/python -c "from huggingface_hub import snapshot_download as s; s(\'Qwen/Qwen2.5-7B-Instruct-AWQ\', local_dir=\'/kaggle/tmp/models/Qwen__Qwen2.5-7B-Instruc\n')
+[   1.4m] $ uv venv -q --python-preference only-managed -p 3.12 /kaggle/tmp/venv
+[   1.4m] $ VIRTUAL_ENV=/kaggle/tmp/venv uv pip install -q 'vllm==0.10.1.1' 'huggingface_hub[hf_transfer]' numpy
+[   4.4m] $ HF_HUB_ENABLE_HF_TRANSFER=1 /kaggle/tmp/venv/bin/python -c "from huggingface_hub import snapshot_download as s; s('Qwen/Qwen2.5-7B-Instruct-AWQ', local_dir='/kaggle/tmp/models/Qwen__Qwen2.5-7B-Instruct-AWQ')"
+[   4.4m] candidate failed: vllm==0.10.1.1 RuntimeError('command failed (1): HF_HUB_ENABLE_HF_TRANSFER=1 /kaggle/tmp/venv/bin/python -c "from huggingface_hub import snapshot_download as s; s(\'Qwen/Qwen2.5-7B-Instruct-AWQ\', local_dir=\'/kaggle/tmp/models/Qwen__Qwen2.5-7B-Instruc\n')
+[   4.4m] $ uv venv -q --python-preference only-managed -p 3.12 /kaggle/tmp/venv
+[   4.4m] $ VIRTUAL_ENV=/kaggle/tmp/venv uv pip install -q 'vllm==0.9.2' 'huggingface_hub[hf_transfer]' numpy
+[   4.4m] candidate failed: vllm==0.9.2 RuntimeError("command failed (1): VIRTUAL_ENV=/kaggle/tmp/venv uv pip install -q 'vllm==0.9.2' 'huggingface_hub[hf_transfer]' numpy\n")

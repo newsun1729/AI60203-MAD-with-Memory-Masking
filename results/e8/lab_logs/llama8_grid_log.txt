@@ -1,0 +1,157 @@
+[shard 0] 2330 jobs, 0 done, 2330 to do
+W1121 06:52:32.398000 406 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1121 06:52:32.398000 406 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1121 06:52:32.399000 406 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(MainProcess pid=406) INFO 11-21 06:52:38 [startup.py:96] non-default args: {'dtype': 'float16', 'max_model_len': 8192, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.84, 'max_num_batched_tokens': 2048, 'max_num_seqs': 16, 'disable_log_stats': True, 'enforce_eager': True, 'attention_backend': 'TRITON_ATTN', 'model': '/home/robot/fml_mad/models/Llama-3.1-8B-Instruct-AWQ'}
+(MainProcess pid=406) INFO 11-21 06:52:38 [model.py:744] Resolved architecture: LlamaForCausalLM
+(MainProcess pid=406) INFO 11-21 06:52:38 [model.py:2170] Using max model len 8192
+(MainProcess pid=406) INFO 11-21 06:52:39 [scheduler.py:310] Chunked prefill is enabled with max_num_batched_tokens=2048.
+(MainProcess pid=406) WARNING 11-21 06:52:39 [vllm.py:1778] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(MainProcess pid=406) WARNING 11-21 06:52:39 [vllm.py:1802] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(MainProcess pid=406) INFO 11-21 06:52:39 [kernel.py:480] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=406) INFO 11-21 06:52:39 [vllm.py:2005] Cudagraph is disabled under eager mode
+(MainProcess pid=406) INFO 11-21 06:52:39 [compilation.py:317] Enabled custom fusions: norm_quant, act_quant
+(MainProcess pid=406) WARNING 11-21 06:52:41 [system_utils.py:154] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/usage/troubleshooting.html#python-multiprocessing for more information. Reasons: WSL is detected and NVML is not compatible with fork
+W1121 06:52:43.542000 547 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1121 06:52:43.542000 547 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1121 06:52:43.543000 547 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(EngineCore pid=547) INFO 11-21 06:52:47 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='/home/robot/fml_mad/models/Llama-3.1-8B-Instruct-AWQ', speculative_config=None, tokenizer='/home/robot/fml_mad/models/Llama-3.1-8B-Instruct-AWQ', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=auto_awq, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/home/robot/fml_mad/models/Llama-3.1-8B-Instruct-AWQ, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=547) INFO 11-21 06:52:47 [parallel_state.py:1929] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_d3a0b4ff690249c08b6b61adfacc5cb5 backend=nccl
+(EngineCore pid=547) INFO 11-21 06:52:47 [parallel_state.py:2385] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=547) INFO 11-21 06:52:47 [gpu_worker.py:513] Using V2 Model Runner
+(EngineCore pid=547) WARNING 11-21 06:52:48 [buffer_utils.py:50] Pinned memory is not available on this platform; falling back to device memory for UVA buffers.
+(EngineCore pid=547) INFO 11-21 06:52:48 [model_runner.py:399] Loading model from scratch...
+(EngineCore pid=547) INFO 11-21 06:52:48 [__init__.py:945] Using MarlinLinearKernel for mixed-precision linear
+(EngineCore pid=547) INFO 11-21 06:52:48 [auto_awq.py:451] Using MarlinLinearKernel for AutoAWQMarlinLinearMethod
+(EngineCore pid=547) INFO 11-21 06:52:48 [cuda.py:448] Using AttentionBackendEnum.TRITON_ATTN backend.
+(EngineCore pid=547) INFO 11-21 06:52:48 [base_loader.py:82] Initializing model took 0.441146 seconds
+(EngineCore pid=547) INFO 11-21 06:52:48 [weight_utils.py:1144] Filesystem type for checkpoints: EXT4. Checkpoint size: 5.33 GiB. Available RAM: 3.66 GiB.
+(EngineCore pid=547) INFO 11-21 06:52:48 [weight_utils.py:1174] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre) and the checkpoint size (5.33 GiB) exceeds 90% of available RAM (3.66 GiB).
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:02<00:02,  2.13s/it]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:02<00:00,  1.14s/it]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:02<00:00,  1.29s/it]
+
+(EngineCore pid=547) INFO 11-21 06:52:51 [default_loader.py:506] Loading weights took 2.58 seconds
+(EngineCore pid=547) INFO 11-21 06:52:53 [model_runner.py:428] Model loading took 5.39 GiB memory and 5.769603 seconds
+(EngineCore pid=547) INFO 11-21 06:52:53 [topk_topp_sampler.py:121] FlashInfer top-p/top-k sampling disabled via VLLM_USE_FLASHINFER_SAMPLER=0.
+(EngineCore pid=547) INFO 11-21 06:52:53 [torch_utils.py:281] Reducing Torch threads from 12 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=547) INFO 11-21 06:52:53 [utils.py:381] Using LBNHC KV cache layout.
+(EngineCore pid=547) INFO 11-21 06:52:56 [gpu_worker.py:772] Available KV cache memory: 1.08 GiB
+(EngineCore pid=547) INFO 11-21 06:52:56 [kv_cache_utils.py:1147] GPU KV cache size: 8,848 tokens, Maximum concurrency for 8,192 tokens per request: 1.08x
+(EngineCore pid=547) INFO 11-21 06:52:57 [gpu_worker.py:1066] Free memory on device (6.98/8.0 GiB) on startup. Desired GPU memory utilization is (0.84, 6.72 GiB). Actual usage is 5.44 GiB for consumed memory (weights + non-torch), 0.2 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=1003651728` (0.93 GiB) to fit into requested memory, or `--kv-cache-memory=1287962624` (1.2 GiB) to fully utilize gpu memory. Current kv cache memory in use is 1.08 GiB.
+(EngineCore pid=547) INFO 11-21 06:52:57 [core.py:412] init engine (profile, create kv cache, warmup model) took 3.33 s
+(EngineCore pid=547) WARNING 11-21 06:52:57 [vllm.py:1778] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(EngineCore pid=547) WARNING 11-21 06:52:57 [vllm.py:1802] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore pid=547) INFO 11-21 06:52:57 [kernel.py:480] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(EngineCore pid=547) INFO 11-21 06:52:57 [vllm.py:2005] Cudagraph is disabled under eager mode
+(EngineCore pid=547) INFO 11-21 06:52:57 [compilation.py:317] Enabled custom fusions: norm_quant, act_quant
+(MainProcess pid=406) INFO 11-21 06:52:58 [hf.py:736] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer CachedTokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[shard 0] 32/2330 req | out 22384 tok | 156.7 out-tok/s | in 17862 | 2.4 min
+[shard 0] 64/2330 req | out 40398 tok | 191.2 out-tok/s | in 33815 | 3.5 min
+[shard 0] 96/2330 req | out 54281 tok | 200.2 out-tok/s | in 51742 | 4.5 min
+[shard 0] 128/2330 req | out 73645 tok | 178.2 out-tok/s | in 69954 | 6.9 min
+[shard 0] 160/2330 req | out 96573 tok | 168.6 out-tok/s | in 90298 | 9.5 min
+[shard 0] 192/2330 req | out 112401 tok | 175.3 out-tok/s | in 106978 | 10.7 min
+[shard 0] 224/2330 req | out 134626 tok | 170.4 out-tok/s | in 124639 | 13.2 min
+[shard 0] 256/2330 req | out 151996 tok | 172.8 out-tok/s | in 143125 | 14.7 min
+[shard 0] 288/2330 req | out 183479 tok | 154.2 out-tok/s | in 172515 | 19.8 min
+[shard 0] 320/2330 req | out 205163 tok | 154.7 out-tok/s | in 189651 | 22.1 min
+[shard 0] 352/2330 req | out 226600 tok | 155.8 out-tok/s | in 209876 | 24.2 min
+[shard 0] 384/2330 req | out 247069 tok | 156.3 out-tok/s | in 226897 | 26.3 min
+[shard 0] 416/2330 req | out 260541 tok | 159.2 out-tok/s | in 245340 | 27.3 min
+[shard 0] 448/2330 req | out 286758 tok | 158.3 out-tok/s | in 267086 | 30.2 min
+[shard 0] 480/2330 req | out 309306 tok | 160.9 out-tok/s | in 284813 | 32.0 min
+[shard 0] 512/2330 req | out 336065 tok | 160.8 out-tok/s | in 304958 | 34.8 min
+[shard 0] 544/2330 req | out 357959 tok | 159.6 out-tok/s | in 323764 | 37.4 min
+[shard 0] 576/2330 req | out 374295 tok | 159.5 out-tok/s | in 341667 | 39.1 min
+[shard 0] 608/2330 req | out 393533 tok | 160.3 out-tok/s | in 365352 | 40.9 min
+[shard 0] 640/2330 req | out 437889 tok | 153.9 out-tok/s | in 397222 | 47.4 min
+[shard 0] 672/2330 req | out 466304 tok | 150.8 out-tok/s | in 435176 | 51.5 min
+[shard 0] 704/2330 req | out 496260 tok | 145.8 out-tok/s | in 484583 | 56.7 min
+[shard 0] 736/2330 req | out 535542 tok | 139.8 out-tok/s | in 530268 | 63.8 min
+[shard 0] 768/2330 req | out 575059 tok | 136.6 out-tok/s | in 570904 | 70.2 min
+[shard 0] 800/2330 req | out 594225 tok | 138.2 out-tok/s | in 596103 | 71.6 min
+[shard 0] 832/2330 req | out 635239 tok | 132.0 out-tok/s | in 661782 | 80.2 min
+[shard 0] 864/2330 req | out 674305 tok | 130.5 out-tok/s | in 713910 | 86.1 min
+[shard 0] 896/2330 req | out 730752 tok | 126.8 out-tok/s | in 754681 | 96.0 min
+[shard 0] 928/2330 req | out 766679 tok | 123.1 out-tok/s | in 829026 | 103.8 min
+[shard 0] 960/2330 req | out 801829 tok | 122.1 out-tok/s | in 863055 | 109.5 min
+[shard 0] 992/2330 req | out 824572 tok | 123.4 out-tok/s | in 888664 | 111.3 min
+[shard 0] 1024/2330 req | out 858413 tok | 123.1 out-tok/s | in 925866 | 116.2 min
+[shard 0] 1056/2330 req | out 893307 tok | 119.7 out-tok/s | in 996740 | 124.4 min
+[shard 0] 1088/2330 req | out 937203 tok | 119.3 out-tok/s | in 1038171 | 130.9 min
+[shard 0] 1120/2330 req | out 983894 tok | 116.8 out-tok/s | in 1100842 | 140.4 min
+[shard 0] 1152/2330 req | out 1033847 tok | 113.2 out-tok/s | in 1149117 | 152.2 min
+[shard 0] 1184/2330 req | out 1093274 tok | 111.4 out-tok/s | in 1193042 | 163.5 min
+[shard 0] 1216/2330 req | out 1123267 tok | 112.3 out-tok/s | in 1219606 | 166.7 min
+[shard 0] 1248/2330 req | out 1171242 tok | 112.2 out-tok/s | in 1264724 | 174.0 min
+[shard 0] 1280/2330 req | out 1247414 tok | 106.6 out-tok/s | in 1360313 | 195.1 min
+[shard 0] 1312/2330 req | out 1342010 tok | 101.1 out-tok/s | in 1464426 | 221.2 min
+[shard 0] 1344/2330 req | out 1424539 tok | 98.7 out-tok/s | in 1535506 | 240.6 min
+[shard 0] 1376/2330 req | out 1485936 tok | 97.1 out-tok/s | in 1597567 | 255.1 min
+[shard 0] 1408/2330 req | out 1524489 tok | 97.4 out-tok/s | in 1654140 | 261.0 min
+[shard 0] 1440/2330 req | out 1574235 tok | 96.5 out-tok/s | in 1718752 | 271.8 min
+[shard 0] 1472/2330 req | out 1643023 tok | 94.5 out-tok/s | in 1801926 | 289.9 min
+[shard 0] 1504/2330 req | out 1676468 tok | 94.9 out-tok/s | in 1833936 | 294.3 min
+[shard 0] 1536/2330 req | out 1725142 tok | 93.9 out-tok/s | in 1893250 | 306.3 min
+[shard 0] 1568/2330 req | out 1814081 tok | 91.3 out-tok/s | in 1997258 | 331.1 min
+[shard 0] 1600/2330 req | out 1874848 tok | 89.0 out-tok/s | in 2125937 | 351.1 min
+[shard 0] 1632/2330 req | out 1958271 tok | 87.4 out-tok/s | in 2230365 | 373.6 min
+[shard 0] 1664/2330 req | out 2005676 tok | 87.1 out-tok/s | in 2310347 | 383.7 min
+[shard 0] 1696/2330 req | out 2043686 tok | 86.6 out-tok/s | in 2390281 | 393.5 min
+[shard 0] 1728/2330 req | out 2093111 tok | 86.5 out-tok/s | in 2453162 | 403.3 min
+[shard 0] 1760/2330 req | out 2131151 tok | 86.9 out-tok/s | in 2484221 | 408.9 min
+[shard 0] 1792/2330 req | out 2178057 tok | 86.4 out-tok/s | in 2547107 | 420.0 min
+[shard 0] 1824/2330 req | out 2218475 tok | 86.4 out-tok/s | in 2599815 | 427.8 min
+[shard 0] 1856/2330 req | out 2271101 tok | 86.6 out-tok/s | in 2661642 | 437.3 min
+[shard 0] 1888/2330 req | out 2339002 tok | 86.0 out-tok/s | in 2729626 | 453.4 min
+[shard 0] 1920/2330 req | out 2422895 tok | 84.8 out-tok/s | in 2833029 | 476.0 min
+[shard 0] 1952/2330 req | out 2474598 tok | 85.2 out-tok/s | in 2869242 | 483.9 min
+[shard 0] 1984/2330 req | out 2512426 tok | 85.8 out-tok/s | in 2893013 | 488.1 min
+[shard 0] 2016/2330 req | out 2560651 tok | 86.0 out-tok/s | in 2941591 | 496.0 min
+[shard 0] 2048/2330 req | out 2601513 tok | 86.5 out-tok/s | in 2977022 | 501.4 min
+[shard 0] 2080/2330 req | out 2642976 tok | 86.8 out-tok/s | in 3025166 | 507.8 min
+[shard 0] 2112/2330 req | out 2688932 tok | 86.7 out-tok/s | in 3079072 | 516.9 min
+[shard 0] 2144/2330 req | out 2709854 tok | 87.1 out-tok/s | in 3104842 | 518.6 min
+[shard 0] 2176/2330 req | out 2759423 tok | 87.0 out-tok/s | in 3185025 | 528.6 min
+[shard 0] 2208/2330 req | out 2823163 tok | 86.7 out-tok/s | in 3232142 | 542.4 min
+[shard 0] 2240/2330 req | out 2852712 tok | 87.1 out-tok/s | in 3263824 | 546.0 min
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/robot/fml_mad/code/madmm/engine.py", line 206, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/robot/fml_mad/code/madmm/engine.py", line 160, in main
+    outs = llm.generate(prompts, params, use_tqdm=False) if prompts else []
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/fml_mad/venv/lib/python3.12/site-packages/vllm/entrypoints/llm.py", line 472, in generate
+    return self._run_completion(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/fml_mad/venv/lib/python3.12/site-packages/vllm/entrypoints/common/offline.py", line 363, in _run_completion
+    return self._run_engine(use_tqdm=use_tqdm, output_type=output_type)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/fml_mad/venv/lib/python3.12/site-packages/vllm/entrypoints/common/offline.py", line 611, in _run_engine
+    step_outputs = self.llm_engine.step()
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/fml_mad/venv/lib/python3.12/site-packages/vllm/v1/engine/llm_engine.py", line 327, in step
+    outputs = self.engine_core.get_output()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/fml_mad/venv/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 1034, in get_output
+    outputs = self.outputs_queue.get()
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/queue.py", line 171, in get
+    self.not_empty.wait()
+  File "/usr/lib/python3.12/threading.py", line 355, in wait
+    waiter.acquire()
+KeyboardInterrupt
+(MainProcess pid=406) INFO 11-21 15:59:05 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=547) INFO 11-21 15:59:06 [core.py:1525] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=547) INFO 11-21 15:59:06 [core.py:1712] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=547) INFO 11-21 15:59:06 [core.py:1721] [shutdown] EngineCore: aborting in-flight requests count=64
+(EngineCore pid=547) INFO 11-21 15:59:07 [core.py:1743] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=547) INFO 11-21 15:59:07 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+(MainProcess pid=406) WARNING 11-21 15:59:10 [utils.py:648] [shutdown] Process manager: force killing remaining processes count=1
+(MainProcess pid=406) WARNING 11-21 15:59:10 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 547
